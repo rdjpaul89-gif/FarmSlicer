@@ -3,7 +3,7 @@
 	"name": "Creality CR-10 S5 0.4 nozzle",
 	"inherits": "fdm_creality_common",
 	"from": "system",
-	"setting_id": "CR10S5Original04",
+	"setting_id": "LEhW7PrPdk2qUDHy",
 	"instantiation": "true",
 	"printer_model": "Creality CR-10 S5",
 	"printer_structure": "i3",
