@@ -21,6 +21,7 @@
 #include <ostream>
 #include <exception>
 #include <wx/msgdlg.h>
+#include <wx/event.h>
 
 #include <boost/nowide/iostream.hpp>
 #include <boost/nowide/convert.hpp>
