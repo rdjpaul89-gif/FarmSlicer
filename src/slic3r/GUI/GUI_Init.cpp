@@ -62,6 +62,7 @@ int GUI_Run(GUI_InitParams &params)
             }
         //}
 
+        GUI::GUI_App::SetInstance(gui);
         gui->init_params = &params;
 #ifdef __APPLE__
         register_mac_deep_link_handler();
