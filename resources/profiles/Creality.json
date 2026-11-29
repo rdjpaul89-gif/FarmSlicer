@@ -13,6 +13,10 @@
 			"sub_path": "machine/Creality CR-10 Max.json"
 		},
 		{
+			"name": "Creality CR-10 S5",
+			"sub_path": "machine/Creality CR-10 S5.json"
+		},
+		{
 			"name": "Creality CR-10 SE",
 			"sub_path": "machine/Creality CR-10 SE.json"
 		},
@@ -181,16 +185,16 @@
 			"sub_path": "machine/Creality K1 SE_CFS-C.json"
 		},
 		{
+			"name": "Creality K1_CFS-C",
+			"sub_path": "machine/Creality K1_CFS-C.json"
+		},
+		{
 			"name": "Creality K1C",
 			"sub_path": "machine/Creality K1C.json"
 		},
 		{
 			"name": "Creality K1C_CFS-C",
 			"sub_path": "machine/Creality K1C_CFS-C.json"
-		},
-		{
-			"name": "Creality K1_CFS-C",
-			"sub_path": "machine/Creality K1_CFS-C.json"
 		},
 		{
 			"name": "Creality K2",
@@ -207,10 +211,6 @@
 		{
 			"name": "Creality K2 SE",
 			"sub_path": "machine/Creality K2 SE.json"
-		},
-		{
-			"name": "Creality SPARKX i7",
-			"sub_path": "machine/Creality SPARKX i7.json"
 		},
 		{
 			"name": "Creality Sermoon D3",
@@ -231,6 +231,10 @@
 		{
 			"name": "Creality Sermoon V1 Pro",
 			"sub_path": "machine/Creality Sermoon V1 Pro.json"
+		},
+		{
+			"name": "Creality SPARKX i7",
+			"sub_path": "machine/Creality SPARKX i7.json"
 		}
 	],
 	"process_list": [
@@ -4991,20 +4995,16 @@
 	],
 	"machine_list": [
 		{
-			"name": "fdm_machine_common",
-			"sub_path": "machine/fdm_machine_common.json"
-		},
-		{
-			"name": "fdm_creality_common",
-			"sub_path": "machine/fdm_creality_common.json"
-		},
-		{
 			"name": "Creality CR-10 0.4 nozzle",
 			"sub_path": "machine/Creality CR-10 0.4 nozzle.json"
 		},
 		{
 			"name": "Creality CR-10 Max 0.4 nozzle",
 			"sub_path": "machine/Creality CR-10 Max 0.4 nozzle.json"
+		},
+		{
+			"name": "Creality CR-10 S5 0.4 nozzle",
+			"sub_path": "machine/Creality CR-10 S5 0.4 nozzle.json"
 		},
 		{
 			"name": "Creality CR-10 SE 0.2 nozzle",
@@ -5363,6 +5363,10 @@
 			"sub_path": "machine/Creality K1 SE_CFS-C 0.4 nozzle.json"
 		},
 		{
+			"name": "Creality K1_CFS-C 0.4 nozzle",
+			"sub_path": "machine/Creality K1_CFS-C 0.4 nozzle.json"
+		},
+		{
 			"name": "Creality K1C 0.4 nozzle",
 			"sub_path": "machine/Creality K1C 0.4 nozzle.json"
 		},
@@ -5377,10 +5381,6 @@
 		{
 			"name": "Creality K1C_CFS-C 0.4 nozzle",
 			"sub_path": "machine/Creality K1C_CFS-C 0.4 nozzle.json"
-		},
-		{
-			"name": "Creality K1_CFS-C 0.4 nozzle",
-			"sub_path": "machine/Creality K1_CFS-C 0.4 nozzle.json"
 		},
 		{
 			"name": "Creality K2 0.2 nozzle",
@@ -5435,22 +5435,6 @@
 			"sub_path": "machine/Creality K2 SE 0.4 nozzle.json"
 		},
 		{
-			"name": "Creality SPARKX i7 0.2 nozzle",
-			"sub_path": "machine/Creality SPARKX i7 0.2 nozzle.json"
-		},
-		{
-			"name": "Creality SPARKX i7 0.4 nozzle",
-			"sub_path": "machine/Creality SPARKX i7 0.4 nozzle.json"
-		},
-		{
-			"name": "Creality SPARKX i7 0.6 nozzle",
-			"sub_path": "machine/Creality SPARKX i7 0.6 nozzle.json"
-		},
-		{
-			"name": "Creality SPARKX i7 0.8 nozzle",
-			"sub_path": "machine/Creality SPARKX i7 0.8 nozzle.json"
-		},
-		{
 			"name": "Creality Sermoon D3 0.4 nozzle",
 			"sub_path": "machine/Creality Sermoon D3 0.4 nozzle.json"
 		},
@@ -5477,6 +5461,30 @@
 		{
 			"name": "Creality Sermoon V1 Pro 0.4 nozzle",
 			"sub_path": "machine/Creality Sermoon V1 Pro 0.4 nozzle.json"
+		},
+		{
+			"name": "Creality SPARKX i7 0.2 nozzle",
+			"sub_path": "machine/Creality SPARKX i7 0.2 nozzle.json"
+		},
+		{
+			"name": "Creality SPARKX i7 0.4 nozzle",
+			"sub_path": "machine/Creality SPARKX i7 0.4 nozzle.json"
+		},
+		{
+			"name": "Creality SPARKX i7 0.6 nozzle",
+			"sub_path": "machine/Creality SPARKX i7 0.6 nozzle.json"
+		},
+		{
+			"name": "Creality SPARKX i7 0.8 nozzle",
+			"sub_path": "machine/Creality SPARKX i7 0.8 nozzle.json"
+		},
+		{
+			"name": "fdm_creality_common",
+			"sub_path": "machine/fdm_creality_common.json"
+		},
+		{
+			"name": "fdm_machine_common",
+			"sub_path": "machine/fdm_machine_common.json"
 		}
 	]
 }
