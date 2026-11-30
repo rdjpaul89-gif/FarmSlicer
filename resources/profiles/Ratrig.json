@@ -87,6 +87,18 @@
 		{
 			"name": "RatRig V-Minion",
 			"sub_path": "machine/RatRig V-Minion.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 300",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 300.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 400",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 400.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 500",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 500.json"
 		}
 	],
 	"process_list": [
@@ -633,6 +645,54 @@
 		{
 			"name": "RatRig V-Cast 0.6 nozzle",
 			"sub_path": "machine/RatRig V-Cast 0.6 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 300 0.4 nozzle",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 300 0.4 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 300 0.5 nozzle",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 300 0.5 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 300 0.6 nozzle",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 300 0.6 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 300 0.8 nozzle",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 300 0.8 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 400 0.4 nozzle",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 400 0.4 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 400 0.5 nozzle",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 400 0.5 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 400 0.6 nozzle",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 400 0.6 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 400 0.8 nozzle",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 400 0.8 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 500 0.4 nozzle",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 500 0.4 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 500 0.5 nozzle",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 500 0.5 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 500 0.6 nozzle",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 500 0.6 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Core 4.1 HYBRID 500 0.8 nozzle",
+			"sub_path": "machine/RatRig V-Core 4.1 HYBRID 500 0.8 nozzle.json"
 		}
 	]
 }
