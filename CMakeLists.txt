@@ -1403,7 +1403,7 @@ set (CPACK_NSIS_MUI_UNIICON "${CPACK_PACKAGE_ICON}")
 # Relative to the install dir: CPack's NSIS template prefixes $INSTDIR itself.
 set (CPACK_NSIS_INSTALLED_ICON_NAME "orca-slicer.exe")
 set (CPACK_PACKAGE_CHECKSUM SHA256)
-# Keep the historical registry key so upgrades detect and replace existing OrcaSlicer installs.
+# Give Open Print Studio its own installer identity so it can coexist with OrcaSlicer.
 set (CPACK_PACKAGE_INSTALL_REGISTRY_KEY "OpenPrintStudio")
 set (CPACK_NSIS_ENABLE_UNINSTALL_BEFORE_INSTALL ON)
 set (CPACK_NSIS_EXECUTABLES_DIRECTORY ".")
