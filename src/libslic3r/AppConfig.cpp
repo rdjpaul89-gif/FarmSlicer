@@ -449,16 +449,18 @@ void AppConfig::set_defaults()
         set_bool("use_legacy_3DConnexion", true);
 //#endif
 
-#ifdef SUPPORT_DARK_MODE
-    if (get("dark_color_mode").empty())
-        set("dark_color_mode", "0");
-#endif
-
 //#ifdef SUPPORT_SYS_MENU
     if (get("sys_menu_enabled").empty())
         set("sys_menu_enabled", "1");
 //#endif
 #endif // _WIN32
+
+#ifdef SUPPORT_DARK_MODE
+    // Open Print Studio starts in the bright theme on every platform. Preserve
+    // an existing user's explicit dark/light preference.
+    if (get("dark_color_mode").empty())
+        set("dark_color_mode", "0");
+#endif
 
     // BBS
     /*if (get("3mf_include_gcode").empty())
