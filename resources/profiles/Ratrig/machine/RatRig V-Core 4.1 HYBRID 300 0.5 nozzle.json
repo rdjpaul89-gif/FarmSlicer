@@ -3,7 +3,7 @@
 	"name": "RatRig V-Core 4.1 HYBRID 300 0.5 nozzle",
 	"inherits": "fdm_klipper_common",
 	"from": "system",
-	"setting_id": "R41H30005",
+	"setting_id": "wlBEsbC24AoO2tkx",
 	"instantiation": "true",
 	"printer_model": "RatRig V-Core 4.1 HYBRID 300",
 	"printer_variant": "0.5",
