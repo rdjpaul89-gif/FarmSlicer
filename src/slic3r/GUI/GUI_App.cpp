@@ -4646,7 +4646,8 @@ void GUI_App::init_label_colours()
 #else
     m_color_label_default = wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT);
 #endif
-    m_color_window_default          = is_dark_mode ? wxColour(43, 43, 43)   : wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW);
+    // Keep the light theme genuinely light even when the operating system is dark.
+    m_color_window_default          = is_dark_mode ? wxColour("#2B2B2B") : wxColour("#FFFFFF");
     StateColor::SetDarkMode(is_dark_mode);
 }
 
