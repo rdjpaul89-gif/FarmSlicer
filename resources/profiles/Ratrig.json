@@ -383,10 +383,6 @@
 			"sub_path": "machine/RatRig V-Cast 0.4 nozzle.json"
 		},
 		{
-			"name": "RatRig V-Cast 0.6 nozzle",
-			"sub_path": "machine/RatRig V-Cast 0.6 nozzle.json"
-		},
-		{
 			"name": "RatRig V-Core 3 200 0.4 nozzle",
 			"sub_path": "machine/RatRig V-Core 3 200 0.4 nozzle.json"
 		},
@@ -693,6 +689,10 @@
 		{
 			"name": "RatRig V-Minion 0.4 nozzle",
 			"sub_path": "machine/RatRig V-Minion 0.4 nozzle.json"
+		},
+		{
+			"name": "RatRig V-Cast 0.6 nozzle",
+			"sub_path": "machine/RatRig V-Cast 0.6 nozzle.json"
 		}
 	]
 }
