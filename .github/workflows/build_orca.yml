@@ -24,7 +24,7 @@ on:
 
 jobs:
   build_orca:
-    name: Build OrcaSlicer
+    name: Build Open Print Studio
     runs-on: ${{ inputs.os }}
     env:
       date:
@@ -702,6 +702,32 @@ jobs:
           }
           ./scripts/sign_windows.ps1 -Verify -Path $paths
 
+      # Validate the unsigned PR installer too; signing is only configured on the upstream release repository.
+      - name: Validate Open Print Studio Windows installer
+        if: runner.os == 'Windows' && !vars.SELF_HOSTED
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem "$env:BUILD_DIR/Open_Print_Studio_Windows_Installer_*.exe" -File |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if (-not $installer) { throw "Open Print Studio Windows installer was not produced." }
+
+          $payload = Join-Path $env:RUNNER_TEMP 'open-print-studio-installer-payload'
+          New-Item -ItemType Directory -Force -Path $payload | Out-Null
+          & 'C:/Program Files/7-Zip/7z.exe' x -y "-o$payload" $installer.FullName | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "Could not inspect installer payload: $($installer.Name)." }
+
+          $installed = Join-Path $env:RUNNER_TEMP 'open-print-studio-installer-test'
+          if (Test-Path $installed) { Remove-Item -Recurse -Force $installed }
+          $process = Start-Process -Wait -PassThru -FilePath $installer.FullName -ArgumentList '/S', "/D=$installed"
+          if ($process.ExitCode -ne 0) { throw "Silent installer exited with code $($process.ExitCode)." }
+          if (-not (Test-Path (Join-Path $installed 'orca-slicer.exe'))) {
+            throw "Installer completed but the Open Print Studio application executable is missing."
+          }
+          if (-not (Test-Path (Join-Path $installed 'Uninstall.exe'))) {
+            throw "Installer completed but the uninstaller is missing."
+          }
+
       - name: Upload artifacts Win zip
         if: runner.os == 'Windows'
         uses: actions/upload-artifact@v7
@@ -714,7 +740,8 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: Open_Print_Studio_Windows_${{ env.ver }}${{ env.ARCH_SUFFIX }}
-          path: ${{ github.workspace }}/${{ env.BUILD_DIR }}/Open_Print_Studio*.exe
+          path: ${{ github.workspace }}/${{ env.BUILD_DIR }}/Open_Print_Studio_Windows_Installer_*.exe
+          if-no-files-found: error
 
       - name: Upload artifacts Win PDB
         if: runner.os == 'Windows' && inputs.arch != 'arm64' && !vars.SELF_HOSTED
