@@ -26,8 +26,9 @@ A pull request labelled macos-priority when its run starts waits in a separate
 line under the same rule, and the normal line counts every priority arch still
 waiting as holding a runner, so the next free runners go to it.
 
-Any API error repeated FAILURES_BEFORE_ADMIT times, and the WAIT_MINUTES limit,
-let the arch in, so a fault here never blocks pull requests.
+Repeated API errors or reaching WAIT_MINUTES fail admission rather than letting
+an unverified macOS build consume a scarce runner. The workflow must not start
+the macOS build unless the queue check explicitly confirms capacity.
 
 Environment: GH_TOKEN, REPO, MACOS_WORKFLOWS (the workflow files with macOS
 builds, the first of them the one that runs the pushes and the nightly),
@@ -269,7 +270,11 @@ def main():
         wait_minutes=int(os.environ.get("WAIT_MINUTES") or 240),
         poll_seconds=int(os.environ.get("POLL_SECONDS") or 180),
     )
-    print(f"Letting this macOS build in: {reason}.")
+    print(f"macOS admission result: {reason}.")
+    if reason != "a runner is free":
+        print("::error title=macOS admission blocked::Runner availability was not confirmed; skipping the macOS build.")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
