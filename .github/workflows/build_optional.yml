@@ -20,11 +20,11 @@
 # Each build-* or macos-priority label added starts a run of its own, and the
 # pull request's checks show the newest run only, so every run builds
 # everything the labels and the changed files ask for; any other label builds
-# nothing. Each build keeps its own concurrency group: a build entering its
-# group cancels the one already in it, so when two runs start together the
-# last to enter wins, not necessarily the newest run. A push cancels the
-# builds of the commit it replaces. cancel_closed_pr_builds.yml joins the
-# groups by name, so update that file with any change here.
+# nothing. Each build keeps its own concurrency group. A newer label event must not
+# cancel a build already running: it can finish, while GitHub keeps only the
+# newest pending run for that build group. This avoids wasting hosted runners
+# when labels are added in quick succession. cancel_closed_pr_builds.yml joins
+# the groups by name, so update that file with any change here.
 name: Optional builds
 
 on:
@@ -116,7 +116,7 @@ jobs:
     if: ${{ needs.select.outputs.flatpak == 'true' && !vars.SELF_HOSTED }}
     concurrency:
       group: build-optional-flatpak-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     uses: ./.github/workflows/build_flatpak.yml
     secrets: inherit
 
@@ -132,7 +132,7 @@ jobs:
           - x86_64
     concurrency:
       group: build-optional-macos-${{ matrix.arch }}-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     uses: ./.github/workflows/build_check_cache.yml
     with:
       os: ${{ vars.SELF_HOSTED && 'orca-macos-arm64' || 'macos-15' }}
@@ -148,7 +148,7 @@ jobs:
     if: ${{ needs.select.outputs.windows-arm64 == 'true' && !vars.SELF_HOSTED }}
     concurrency:
       group: build-optional-windows-arm64-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     uses: ./.github/workflows/build_check_cache.yml
     with:
       os: windows-11-vs2026-arm
@@ -163,7 +163,7 @@ jobs:
     # pull request cancels these tests too.
     concurrency:
       group: build-optional-windows-arm64-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     uses: ./.github/workflows/unit_tests.yml
     with:
       os: windows-11-vs2026-arm
@@ -181,7 +181,7 @@ jobs:
     if: ${{ needs.select.outputs.windows-msvc == 'true' && !vars.SELF_HOSTED }}
     concurrency:
       group: build-optional-windows-msvc-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     uses: ./.github/workflows/build_check_cache.yml
     with:
       os: windows-latest
