@@ -1,5 +1,7 @@
 #include "PrintFarmManager.hpp"
 
+#include <vector>
+
 namespace Slic3r {
 namespace GUI {
 
