@@ -1,6 +1,6 @@
 # Print Farm Manager — Integration Design
 
-Status: groundwork / implementation plan. This document does not claim that multi-printer sending is implemented.
+Status: compatibility-engine foundation implemented; printer discovery UI and multi-printer sending are not implemented yet. The current code adds an explicit execution fingerprint, fail-closed compatibility decisions, and unit tests. It does not send jobs.
 
 ## Product goal
 
