@@ -124,3 +124,19 @@ Initial screen:
 - Users can identify which printers received the job and retry only failed targets.
 - Bambu X1 Carbon and H2D are tested independently before being marked supported.
 - RatRig is marked unsupported for sending until its adapter and profile are validated.
+
+## Deeper send-path audit
+
+Additional interfaces inspected after the initial draft:
+
+- `src/slic3r/Utils/NetworkAgent.hpp` exposes `get_printer_agent()` and `set_printer_agent(...)`; the active printer agent is mutable.
+- `src/slic3r/Utils/IPrinterAgent.hpp` defines the printer-agent abstraction and the actual upload / print methods (`start_send_gcode_to_sdcard`, `start_local_print`, etc.).
+- `src/slic3r/GUI/Jobs/PrintJob.hpp` shows that `PrintPrepareData` is currently a small Plater-origin descriptor (plate index and temporary / project paths), not a complete immutable, target-independent job package.
+- `PrintJob.cpp` and `SendJob.cpp` construct around the active Plater and read the active agent / selected profile while preparing or processing.
+
+This confirms two required refactor boundaries:
+
+1. **Freeze the sliced artifact first.** Farm dispatch must not ask a worker to re-read the active plate or selected preset after the user has started dispatch. Capture the exact output file(s), plate identity, relevant config snapshot and metadata on the UI thread, then pass immutable values to workers.
+2. **Bind the protocol adapter to the target agent.** Do not call `NetworkAgent::set_printer_agent()` from concurrent per-printer workers. The shared mutable agent selection is a race hazard. The farm layer needs an explicit agent-bound adapter / session (or a deliberately serialized agent-switching queue until a proper independent-session design exists), with the target device ID and credentials passed explicitly.
+
+The existing `IPrinterAgent` interface is a promising seam for the adapter, but its implementations and lifecycle / callback ownership still need tracing before choosing the final ownership model. No concurrent-send implementation should be enabled until that is resolved and tested.
