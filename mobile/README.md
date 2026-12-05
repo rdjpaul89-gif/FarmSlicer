@@ -13,6 +13,8 @@ The mobile UI follows the Open Print Studio identity:
 
 The responsive concept in [`prototype.html`](./prototype.html) includes Home, Printer details, Files, Printer Farm and Notifications views. Its printer names, progress, temperatures and file names are illustrative sample data. Controls are demo-only and do not send commands to printers.
 
+See [ANDROID_PORT_PLAN.md](./ANDROID_PORT_PLAN.md) for the upstream audit, Android build requirements, licensing considerations and staged implementation plan.
+
 ## Android-first implementation
 
 The first installable target is Android. The intended first release is a native companion app focused on:
