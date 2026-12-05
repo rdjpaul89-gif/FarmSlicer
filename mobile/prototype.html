@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717"><title>Open Print Studio Mobile — Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#111;--panel:#202020;--panel2:#292929;--line:#383838;--orange:#FF7A1A;--muted:#aaa;--white:#f7f7f7}
+*{box-sizing:border-box}body{margin:0;background:#0c0c0c;color:var(--white);font:15px/1.4 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:460px;min-height:100vh;margin:auto;background:var(--bg);padding:18px 16px 92px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}.mark{width:34px;height:34px;border:2px solid var(--orange);color:var(--orange);display:grid;place-items:center;border-radius:10px;font-weight:900;font-size:19px}
+.icon{border:1px solid var(--line);background:var(--panel);color:white;border-radius:12px;padding:9px;font-size:18px}
+h1{font-size:25px;margin:0 0 4px}h2{font-size:17px;margin:0}p{margin:0;color:var(--muted)}.sub{display:flex;justify-content:space-between;align-items:center;margin:0 0 15px}.online{color:#76d69a;font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin:11px 0}
+.printer{display:flex;gap:13px;align-items:center}.printer-art{width:76px;height:76px;flex:none;border-radius:12px;background:linear-gradient(145deg,#3c3c3c,#181818);display:grid;place-items:center;font-size:36px}
+.details{flex:1;min-width:0}.name{font-weight:700}.status{font-size:13px;color:var(--muted);margin:3px 0 7px}.progressline{height:7px;background:#444;border-radius:9px;overflow:hidden}.progressline span{display:block;height:100%;background:var(--orange);border-radius:9px}.pct{color:var(--orange);font-size:20px;font-weight:800}.meta{font-size:12px;color:var(--muted);white-space:nowrap}
+.section{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 10px}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.action{background:var(--panel);border:1px solid var(--line);border-radius:14px;text-align:center;padding:13px 3px;font-size:12px}.action b{display:block;color:var(--orange);font-size:23px;margin-bottom:5px}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(460px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:#191919;border-top:1px solid var(--line);padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:3}.tab{border:0;background:none;color:#999;font:inherit;font-size:11px;padding:5px}.tab span{display:block;font-size:20px;margin-bottom:2px}.tab.active{color:var(--orange)}
+.page{display:none}.page.active{display:block}.btn{border:0;border-radius:12px;background:var(--orange);color:#171717;font-weight:800;padding:13px 16px;width:100%;margin-top:12px;font-size:14px}.btn.secondary{background:#303030;color:#fff;border:1px solid #494949}.temps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.temp{background:var(--panel2);padding:12px 5px;text-align:center;border-radius:12px}.temp strong{display:block;font-size:18px}.temp small{color:var(--muted)}
+.file{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.file:last-child{border:0}.file b{color:var(--orange);margin-right:9px}.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:#332316;color:#ffad70}
+.notice{font-size:12px;color:#aaa;text-align:center;margin:20px 4px 0}.camera{height:180px;border-radius:13px;background:radial-gradient(ellipse at 55% 70%,#6b3716 0,#28201a 30%,#111 72%);display:grid;place-items:center;font-size:44px;margin:10px 0}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+@media(min-width:700px){body{padding:24px 0}.app{border:1px solid #333;border-radius:28px;min-height:850px}}
+</style></head>
+<body><main class="app">
+<header><div class="brand"><div class="mark">O</div><div>Open <span style="color:var(--orange)">Print Studio</span></div></div><button class="icon" aria-label="Settings">⚙</button></header>
+<section id="home" class="page active">
+<div class="sub"><div><h1>My Printers</h1><p>Your workshop at a glance</p></div><span class="online">● 2 online</span></div>
+<div class="card"><div class="printer"><div class="printer-art">▦</div><div class="details"><div class="row"><span class="name">Workshop Printer 1</span><span class="online">●</span></div><div class="status">Printing · Sample status</div><div class="row"><span class="pct">72%</span><span class="meta">2h 14m remaining</span></div><div class="progressline"><span style="width:72%"></span></div></div></div></div>
+<div class="card"><div class="printer"><div class="printer-art">▤</div><div class="details"><div class="row"><span class="name">Workshop Printer 2</span><span class="online">●</span></div><div class="status">Ready · Idle</div><span class="tag">Ready to print</span></div></div></div>
+<div class="section"><h2>Quick actions</h2><span class="meta">Demo controls</span></div>
+<div class="actions"><button class="action" onclick="show('files')"><b>▶</b>Files</button><button class="action" onclick="show('farm')"><b>▦</b>Farm</button><button class="action" onclick="show('printer')"><b>⌁</b>Printer</button><button class="action" onclick="show('alerts')"><b>♧</b>Alerts</button></div>
+<div class="notice">Example dashboard · not connected to printers yet</div>
+</section>
+<section id="printer" class="page">
+<div class="sub"><div><h1>Printer details</h1><p>Workshop Printer 1</p></div><span class="online">● Online</span></div>
+<div class="camera">▦<span style="font-size:12px;position:absolute;margin-top:115px;color:#ddd">CAMERA PREVIEW PLACEHOLDER</span></div>
+<div class="card"><div class="row"><b>Sample print job</b><span class="pct">72%</span></div><p style="margin:7px 0 10px">2h 14m remaining · Progress preview</p><div class="progressline"><span style="width:72%"></span></div><div class="temps"><div class="temp"><strong>210°</strong><small>Nozzle</small></div><div class="temp"><strong>60°</strong><small>Bed</small></div><div class="temp"><strong>38°</strong><small>Chamber</small></div></div><button class="btn secondary" onclick="demo('Pause/resume controls will be enabled after printer integration.')">Ⅱ Pause print</button><button class="btn" style="background:#b83c35;color:white" onclick="demo('Stop requires a confirmation step in the connected app.')">■ Stop print</button></div>
+</section>
+<section id="files" class="page">
+<div class="sub"><div><h1>Print files</h1><p>Choose a file to prepare</p></div><button class="icon">＋</button></div>
+<div class="card"><div class="file"><span><b>▤</b> Benchy.gcode</span><span class="meta">3.2 MB</span></div><div class="file"><span><b>▤</b> Gear_Test.gcode</span><span class="meta">5.8 MB</span></div><div class="file"><span><b>▤</b> Vase_Spiral.gcode</span><span class="meta">7.1 MB</span></div><div class="file"><span><b>▤</b> Calibration_Cube.gcode</span><span class="meta">1.1 MB</span></div><p style="font-size:12px;margin-top:12px">Illustrative file list — no files are read from your PC yet.</p></div>
+</section>
+<section id="farm" class="page">
+<div class="sub"><div><h1>Printer Farm</h1><p>All your machines in one place</p></div><span class="online">2 online</span></div>
+<div class="card"><div class="printer"><div class="printer-art">▦</div><div class="details"><b>Workshop Printer 1</b><div class="status">Printing · 72%</div><div class="progressline"><span style="width:72%"></span></div></div></div></div>
+<div class="card"><div class="printer"><div class="printer-art">▤</div><div class="details"><b>Workshop Printer 2</b><div class="status">Ready</div><span class="tag">Idle</span></div></div></div>
+<button class="btn secondary" onclick="demo('Printer discovery and pairing will be part of the secure PC hub setup.')">＋ Add a printer</button>
+</section>
+<section id="alerts" class="page">
+<div class="sub"><div><h1>Notifications</h1><p>Important printer updates</p></div></div>
+<div class="card"><b style="color:var(--orange)">● Connection status</b><p style="margin-top:6px">Printer alerts will appear here once connected to Open Print Studio on your PC.</p></div>
+<div class="card"><b>Privacy first</b><p style="margin-top:6px">The first release is designed for your home Wi-Fi. No printer ports will be exposed directly to the internet.</p></div>
+</section>
+<nav class="tabs"><button class="tab active" data-page="home" onclick="show('home')"><span>⌂</span>Home</button><button class="tab" data-page="files" onclick="show('files')"><span>▤</span>Files</button><button class="tab" data-page="farm" onclick="show('farm')"><span>▦</span>Farm</button><button class="tab" data-page="alerts" onclick="show('alerts')"><span>♧</span>Alerts</button></nav>
+</main>
+<script>
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));}
+function demo(message){alert(message)}
+</script></body></html>
