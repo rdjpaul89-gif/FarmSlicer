@@ -4,11 +4,15 @@
 #include <wx/colour.h>
 #include <wx/font.h>
 #include <wx/gauge.h>
+#include <wx/panel.h>
+#include <wx/event.h>
+#include <wx/gdicmn.h>
 #include <wx/sizer.h>
 #include <wx/statbox.h>
 #include <wx/stattext.h>
 
 #include <array>
+#include <cstddef>
 
 namespace Slic3r { namespace GUI {
 
