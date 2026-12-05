@@ -122,6 +122,7 @@ jobs:
       # If this PR does not change deps/ and neither the exact nor base-branch
       # cache is available, build the headers locally using the same deps-only
       # command as build_deps.yml, then save them for subsequent runs.
+      # Keep this check runnable even after GitHub expires an older cache.
       - name: Build deps when no reusable cache is available
         if: steps.changes.outputs.cpp == 'true' && steps.changes.outputs.deps != 'true' && steps.wait_check.outcome == 'success' && steps.waited_cache.outputs.cache-hit != 'true'
         run: ./build_linux.sh -drlL
