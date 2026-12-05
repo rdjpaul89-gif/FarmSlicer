@@ -86,8 +86,8 @@ FarmManagerPanel::FarmManagerPanel(wxWindow* parent)
         family->SetForegroundColour(kMuted);
         card_sizer->Add(family, 0, wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(14));
 
-        auto* state = new wxStaticText(card, wxID_ANY, wxString::Format("%s  |  %s",
-            printer.state, printer.activity));
+        auto* state = new wxStaticText(card, wxID_ANY,
+            wxString::FromUTF8(printer.state) + "  |  " + wxString::FromUTF8(printer.activity));
         state->SetForegroundColour(kWhite);
         card_sizer->Add(state, 0, wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(10));
 
@@ -151,7 +151,7 @@ void FarmManagerPanel::select_printer(std::size_t index)
         return;
     for (std::size_t i = 0; i < m_selection_labels.size(); ++i)
         m_selection_labels[i]->SetLabel(i == index ? "SELECTED" : "");
-    m_selected_summary->SetLabel(wxString::Format("Selected printer: %s", kPrinters[index].name));
+    m_selected_summary->SetLabel(wxString("Selected printer: ") + wxString::FromUTF8(kPrinters[index].name));
     Layout();
 }
 
