@@ -1,6 +1,7 @@
 #ifndef slic3r_GUI_FarmManagerPanel_hpp_
 #define slic3r_GUI_FarmManagerPanel_hpp_
 
+#include <cstddef>
 #include <wx/panel.h>
 #include <wx/stattext.h>
 #include <vector>
