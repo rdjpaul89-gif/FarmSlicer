@@ -26,6 +26,7 @@
 #include "slic3r/GUI/PrinterWebView.hpp"
 #include "slic3r/GUI/MultiMachinePage.hpp"
 #include "slic3r/GUI/CalibrationPanel.hpp"
+#include "slic3r/GUI/FarmManagerPanel.hpp"
 #include "slic3r/GUI/ReleaseNote.hpp"
 #include "slic3r/GUI/GUI.hpp"
 #include <vector>
@@ -1698,6 +1699,11 @@ void MainFrame::init_tabpanel() {
     m_calibration_page = new LazyPage<CalibrationPanel>(m_tabpanel, TAB_ID_CALIBRATION, 30);
     m_lazy_pages.push_back(m_calibration_page);
     m_tabpanel->AddPage(TAB_ID_CALIBRATION, m_calibration_page, _L("Calibration"), "tab_calibration_active");
+
+    // Open Print Studio Farm Manager: an explicitly sample-data, read-only first release.
+    m_farm_manager_page = new LazyPage<FarmManagerPanel>(m_tabpanel, TAB_ID_FARM_MANAGER, 35);
+    m_lazy_pages.push_back(m_farm_manager_page);
+    m_tabpanel->AddPage(TAB_ID_FARM_MANAGER, m_farm_manager_page, _L("Farm Manager"), "tab_multi_active");
 
     // Plugin pages are appended after the built-in tabs; their ids are namespaced
     // (plugin.<plugin_key>.<name>) so they can't collide with the built-in TAB_ID_* constants.
