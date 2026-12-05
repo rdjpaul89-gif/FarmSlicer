@@ -8,7 +8,6 @@
 #include <wx/event.h>
 #include <wx/gdicmn.h>
 #include <wx/sizer.h>
-#include <wx/statbox.h>
 #include <wx/stattext.h>
 
 #include <array>
@@ -34,11 +33,19 @@ struct PreviewPrinter {
 };
 
 const std::array<PreviewPrinter, 4> kPrinters{{
-    {"Creality K1 Max", "CoreXY • enclosed", "Idle (sample)", "No active job", 0, "24°C", "23°C"},
-    {"RatRig V-Core 4.1 Hybrid", "CoreXY • hybrid", "Printing (sample)", "Calibration cube - demo", 62, "218°C", "60°C"},
-    {"Bambu Lab H2D", "Dual-nozzle system", "Idle (sample)", "No active job", 0, "25°C", "24°C"},
-    {"Bambu Lab X1 Carbon", "CoreXY • enclosed", "Printing (sample)", "Bracket set - demo", 34, "220°C", "55°C"}
+    {"Creality K1 Max", "CoreXY • enclosed", "Not connected", "No live job data", 0, "—", "—"},
+    {"RatRig V-Core 4.1 Hybrid", "CoreXY • hybrid", "Not connected", "No live job data", 0, "—", "—"},
+    {"Bambu Lab H2D", "Dual-nozzle system", "Not connected", "No live job data", 0, "—", "—"},
+    {"Bambu Lab X1 Carbon", "CoreXY • enclosed", "Not connected", "No live job data", 0, "—", "—"}
 }};
+
+wxButton* make_unavailable_button(wxWindow* parent, const wxString& label, const wxString& reason)
+{
+    auto* button = new wxButton(parent, wxID_ANY, label);
+    button->Disable();
+    button->SetToolTip(reason);
+    return button;
+}
 }
 
 FarmManagerPanel::FarmManagerPanel(wxWindow* parent)
@@ -55,14 +62,14 @@ FarmManagerPanel::FarmManagerPanel(wxWindow* parent)
     title->SetFont(title->GetFont().Bold().Scale(1.35));
     heading->Add(title, 1, wxALIGN_CENTER_VERTICAL);
 
-    auto* sample = new wxStaticText(this, wxID_ANY, "SAMPLE DATA  -  NOT CONNECTED");
+    auto* sample = new wxStaticText(this, wxID_ANY, "CONNECTIONS NOT CONFIGURED");
     sample->SetForegroundColour(kOrange);
     sample->SetFont(sample->GetFont().Bold());
     heading->Add(sample, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, FromDIP(12));
     root->Add(heading, 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(24));
 
     auto* subtitle = new wxStaticText(this, wxID_ANY,
-        "A read-only preview of your printer fleet. Values below are illustrative, not live telemetry.");
+        "Printer controls are arranged below. Connectors are not yet enabled; no live printer commands are sent.");
     subtitle->SetForegroundColour(kMuted);
     root->Add(subtitle, 0, wxLEFT | wxRIGHT | wxTOP, FromDIP(8));
     root->AddSpacer(FromDIP(18));
@@ -88,7 +95,7 @@ FarmManagerPanel::FarmManagerPanel(wxWindow* parent)
 
         auto* family = new wxStaticText(card, wxID_ANY, wxString::FromUTF8(printer.family));
         family->SetForegroundColour(kMuted);
-        card_sizer->Add(family, 0, wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(14));
+        card_sizer->Add(family, 0, wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(10));
 
         auto* state = new wxStaticText(card, wxID_ANY,
             wxString::FromUTF8(printer.state) + "  |  " + wxString::FromUTF8(printer.activity));
@@ -105,47 +112,64 @@ FarmManagerPanel::FarmManagerPanel(wxWindow* parent)
         metrics->SetForegroundColour(kMuted);
         card_sizer->Add(metrics, 0, wxLEFT | wxRIGHT | wxTOP, FromDIP(10));
 
+        // Keep connection and job actions together on each printer card.
+        // They remain disabled until a real, validated printer adapter is connected.
+        auto* controls = new wxBoxSizer(wxHORIZONTAL);
+        auto* connect = make_unavailable_button(card, "Connect", "Connection setup will be enabled when this printer's adapter is implemented.");
+        auto* pause = make_unavailable_button(card, "Pause", "Unavailable: printer is not connected.");
+        auto* resume = make_unavailable_button(card, "Resume", "Unavailable: printer is not connected.");
+        auto* stop = make_unavailable_button(card, "Stop", "Unavailable: printer is not connected.");
+        controls->Add(connect, 1, wxRIGHT, FromDIP(6));
+        controls->Add(pause, 1, wxRIGHT, FromDIP(6));
+        controls->Add(resume, 1, wxRIGHT, FromDIP(6));
+        controls->Add(stop, 1);
+        card_sizer->Add(controls, 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, FromDIP(12));
+
         auto* choose = new wxButton(card, wxID_ANY, "Select printer");
         choose->Bind(wxEVT_BUTTON, [this, i](wxCommandEvent&) { select_printer(i); });
         card_sizer->Add(choose, 0, wxALIGN_RIGHT | wxALL, FromDIP(12));
 
         card->SetSizer(card_sizer);
-        card->SetMinSize(wxSize(-1, FromDIP(190)));
+        card->SetMinSize(wxSize(-1, FromDIP(220)));
         grid->Add(card, 1, wxEXPAND);
     }
     root->Add(grid, 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(24));
 
     root->AddSpacer(FromDIP(16));
-    auto* compatibility = new wxPanel(this, wxID_ANY);
-    compatibility->SetBackgroundColour(wxColour("#202327"));
-    auto* compatibility_sizer = new wxBoxSizer(wxVERTICAL);
-    auto* compat_title = new wxStaticText(compatibility, wxID_ANY, "JOB & COMPATIBILITY");
-    compat_title->SetForegroundColour(kOrange);
-    compat_title->SetFont(compat_title->GetFont().Bold());
-    compatibility_sizer->Add(compat_title, 0, wxALL, FromDIP(14));
+    auto* job_panel = new wxPanel(this, wxID_ANY);
+    job_panel->SetBackgroundColour(wxColour("#202327"));
+    auto* job_sizer = new wxBoxSizer(wxVERTICAL);
+    auto* job_title = new wxStaticText(job_panel, wxID_ANY, "JOB QUEUE & COMPATIBILITY");
+    job_title->SetForegroundColour(kOrange);
+    job_title->SetFont(job_title->GetFont().Bold());
+    job_sizer->Add(job_title, 0, wxALL, FromDIP(14));
 
-    m_selected_summary = new wxStaticText(compatibility, wxID_ANY,
+    m_selected_summary = new wxStaticText(job_panel, wxID_ANY,
         "Selected printer: Creality K1 Max");
     m_selected_summary->SetForegroundColour(kWhite);
-    compatibility_sizer->Add(m_selected_summary, 0, wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(8));
+    job_sizer->Add(m_selected_summary, 0, wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(8));
 
-    auto* note = new wxStaticText(compatibility, wxID_ANY,
-        "No job is loaded. Compatibility is not assessed in this preview. Before any future dispatch, "
-        "the sliced job's printer, firmware, volume, nozzle, material, plate and toolpath assumptions "
-        "must be validated against each target. Unknown or mismatched targets must be rejected.");
-    note->SetForegroundColour(kMuted);
-    note->Wrap(FromDIP(1000));
-    compatibility_sizer->Add(note, 0, wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(14));
-    compatibility->SetSizer(compatibility_sizer);
-    root->Add(compatibility, 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(24));
+    auto* job_status = new wxStaticText(job_panel, wxID_ANY,
+        "No job loaded. Start Print and Send to Farm will appear here after job validation is connected.");
+    job_status->SetForegroundColour(kMuted);
+    job_status->Wrap(FromDIP(1000));
+    job_sizer->Add(job_status, 0, wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(10));
+
+    auto* dispatch_controls = new wxBoxSizer(wxHORIZONTAL);
+    dispatch_controls->Add(make_unavailable_button(job_panel, "Load job", "Job loading is not implemented yet."), 0, wxRIGHT, FromDIP(8));
+    dispatch_controls->Add(make_unavailable_button(job_panel, "Check compatibility", "Compatibility checks must be connected to the selected printer's live configuration."), 0, wxRIGHT, FromDIP(8));
+    dispatch_controls->Add(make_unavailable_button(job_panel, "Send to printer", "Dispatch is disabled until compatibility and printer adapters are validated."), 0);
+    job_sizer->Add(dispatch_controls, 0, wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(14));
+    job_panel->SetSizer(job_sizer);
+    root->Add(job_panel, 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(24));
 
     auto* footer = new wxStaticText(this, wxID_ANY,
-        "Preview only  •  No printer connections  •  No upload, start, pause, stop or dispatch controls");
+        "Demo layout only • No live telemetry • All connection, job and motion controls are intentionally disabled");
     footer->SetForegroundColour(kMuted);
     root->Add(footer, 0, wxLEFT | wxRIGHT | wxTOP | wxBOTTOM, FromDIP(24));
 
     SetSizer(root);
-    SetMinSize(wxSize(FromDIP(760), FromDIP(520)));
+    SetMinSize(wxSize(FromDIP(760), FromDIP(560)));
     Layout();
 }
 
