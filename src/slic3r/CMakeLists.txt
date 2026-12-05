@@ -115,6 +115,8 @@ set(SLIC3R_GUI_SOURCES
     GUI/DeviceManager.hpp
     GUI/PrintFarmManager.cpp
     GUI/PrintFarmManager.hpp
+    GUI/FarmManagerPanel.cpp
+    GUI/FarmManagerPanel.hpp
     GUI/Downloader.cpp
     GUI/DownloaderFileGet.cpp
     GUI/DownloaderFileGet.hpp
