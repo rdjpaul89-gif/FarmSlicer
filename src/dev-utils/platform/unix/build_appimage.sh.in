@@ -41,10 +41,25 @@ cp "${REPO_ROOT}/scripts/flatpak/com.orcaslicer.@SLIC3R_APP_KEY@.metainfo.xml" \
 
 export ARCH=$(uname -m)
 
+# Fetch the target-architecture AppImage runtime explicitly. appimagetool's
+# automatic runtime download can fail in CI even when the tool itself works.
+RUNTIME_FILE="../runtime-${ARCH}"
+RUNTIME_URL="https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-${ARCH}"
+if ! wget --https-only --tries=3 --timeout=30 "${RUNTIME_URL}" -O "${RUNTIME_FILE}"; then
+  rm -f "${RUNTIME_FILE}"
+  echo "Failed to download the AppImage runtime for ${ARCH} from ${RUNTIME_URL}" >&2
+  exit 1
+fi
+if [ ! -s "${RUNTIME_FILE}" ]; then
+  echo "Downloaded AppImage runtime is empty: ${RUNTIME_FILE}" >&2
+  exit 1
+fi
+chmod +x "${RUNTIME_FILE}"
+
 if [ -f /.dockerenv ] ; then # Only run if inside of a Docker Container
-  ../appimagetool.AppImage --appimage-extract-and-run . $([ -n "${container}" ] && echo '--appimage-extract-and-run')
+  ../appimagetool.AppImage --appimage-extract-and-run --runtime-file "${RUNTIME_FILE}" . $([ -n "${container}" ] && echo '--appimage-extract-and-run')
 else
-  ../appimagetool.AppImage . $([ -n "${container}" ] && echo '--appimage-extract-and-run')
+  ../appimagetool.AppImage --runtime-file "${RUNTIME_FILE}" . $([ -n "${container}" ] && echo '--appimage-extract-and-run')
 fi
 
 mv @SLIC3R_APP_KEY@-$(uname -m).AppImage ${APP_IMAGE}
