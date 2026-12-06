@@ -1,46 +1,61 @@
 # Open Print Studio Mobile
 
-Open Print Studio Mobile is an Android-first companion for monitoring and controlling printers configured in the Open Print Studio desktop app. It is a companion, not a second slicer: slicing, printer setup and profile management remain in the desktop application.
+Open Print Studio Mobile is the mobile edition of Open Print Studio, built around the OrcaSlicer mobile project and the same OrcaSlicer slicing technology. It is **not** a generic printer-monitoring app and it is not a separate limited companion product.
 
-## Android implementation
+## Product direction
 
-The first native Android foundation now lives in [mobile/android](./android/README.md) on the `open-print-studio/android-native-foundation` branch. It uses Kotlin and Jetpack Compose and includes:
-- Native launcher and branded app shell
-- Farm and printer screens listing the four planned machines
-- Files and notifications placeholder screens
-- Explicit “Not paired” states rather than fabricated printer telemetry
-- A GitHub Actions lane to build and upload a debug APK
+The target is one integrated mobile slicer and print-farm experience:
 
-This is an early UI/build foundation, not a connected app. It has not yet been verified on a physical Android device. No desktop Hub pairing, live telemetry, camera streaming or printer commands are implemented.
+- **OrcaSlicer foundation:** reuse the upstream `libslic3r` engine, preset/profile system, settings and slicing behaviour rather than implementing a second slicer.
+- **Mobile slicer workflows:** adapt Prepare, Preview, Project and Device experiences for touch-first phone and tablet layouts.
+- **Open Print Studio identity:** apply the product branding while retaining OrcaSlicer and all other required upstream notices, attributions and licence obligations.
+- **Integrated Farm Manager:** provide a multi-printer dashboard and only those printer controls that the relevant, tested adapter supports. Farm Manager is a section of this same app, not another app.
 
-## Product scope
+## Chosen technical starting point
 
-The first installable target is Android. The intended first release is a native companion app focused on:
-- One dashboard for multiple printers
-- Online/offline state, print progress, temperatures and estimated time remaining
-- Camera preview when the printer integration exposes a supported stream
-- Pause, resume and stop/cancel, with confirmation for stopping
-- Start a print from files already available through the desktop hub, subject to the printer's capabilities
+The primary upstream candidate is [angelo-hub/orcaslicer — Orca Mobile](https://github.com/angelo-hub/orcaslicer). It is a community fork of OrcaSlicer with:
+- An Expo / React Native application at `mobile/apps/orca`
+- A Nitro native module at `mobile/packages/orca-core`
+- A thin C++ façade at `src/mobile/core` over OrcaSlicer's `libslic3r`
+- Shared slicing code and mobile-specific build scripts
 
-The app should not reproduce the full desktop slicer interface or add mobile slicing in the first release.
+The upstream project describes iOS as supported and Android as in progress; its Android path uses the NDK to build the native slicing core, while the 3D viewport and remaining Android port work must be checked against the exact upstream revision. We must pin a commit, build it unchanged first, document gaps, and only then layer Open Print Studio changes on top. Do not assume that a successful build of our earlier Kotlin shell proves this upstream app builds.
 
-## Desktop connection and printer integrations
+## Current repository milestone — explicitly limited
 
-The planned architecture is an authenticated local connection to an Open Print Studio Hub running on the Windows PC. The Hub will expose only the printer capabilities supported by each configured integration; the mobile app must not assume that all printers share one protocol.
+The Kotlin / Jetpack Compose project in [android](./android/README.md) is an experimental native Android build-pipeline scaffold only. It is **not** the product architecture and is not the OrcaSlicer-based app. Keep it separate as a temporary CI/build experiment; do not expand it into the main mobile product or use it as evidence that mobile slicing works.
 
-Initial integration investigation:
-- Klipper/Moonraker is a candidate foundation for compatible machines such as a RatRig running Klipper. The Creality K1 Max integration must be validated against its actual firmware/API before promising support.
-- Bambu Lab H2D and X1 Carbon require a separate integration path. Do not change their network modes or disrupt Bambu Handy as part of initial development.
-- The existing community Orca Mobile project documents Moonraker and OctoPrint device support, but its Android build instructions and native dependencies need to be evaluated before adopting any of its code.
+The earlier HTML prototype is only a visual reference. Neither the prototype nor the Kotlin scaffold contains the OrcaSlicer slicing engine.
 
-## Security and safety
+## Implementation sequence
 
-- Local network only for the first release; no public internet exposure of printer ports.
-- Require explicit pairing and authenticated, encrypted connections between the phone and desktop Hub.
-- Do not store printer passwords or tokens in plaintext.
-- Only show controls supported by the relevant printer/firmware adapter.
-- Require confirmation for destructive actions such as stopping a print.
-- Do not alter printer network settings or Bambu cloud/Handy settings without explicit approval.
+1. **Upstream technical audit**
+   - Pin the exact Orca Mobile commit and record its upstream history.
+   - Inspect its app structure, core façade, Nitro module, Android NDK build, viewport status, tests and CI.
+   - Build the upstream Android core and React Native app without Open Print Studio changes.
+   - Record actual build results, missing native dependencies, ABI/API limitations and physical-device behaviour.
+2. **Adopt the mobile slicer foundation**
+   - Bring the upstream mobile workspace into this repository with a clear upstream remote/commit and repeatable update strategy.
+   - Preserve slicing-engine behaviour and upstream tests.
+   - Add Open Print Studio branding and navigation without replacing the slicer engine or stripping notices.
+3. **Mobile Prepare / Preview / Project / Device**
+   - Implement touch-first layouts, responsive tablet support, model import, plate editing, presets, slicing, G-code preview and project handling based on the upstream capabilities.
+   - Keep settings and profiles compatible with the desktop product where technically supported.
+4. **Integrated Farm Manager**
+   - Add a Farm section inside the same app.
+   - Start with tested Moonraker / Klipper capability discovery and monitoring.
+   - Validate Creality K1 Max firmware/API independently.
+   - Investigate Bambu Lab H2D and X1 Carbon independently; do not change Bambu network modes or disrupt Bambu Handy without explicit approval and testing.
+   - Only expose pause/resume/stop/upload/start/camera actions when the adapter explicitly supports them and reports a safe current state.
+5. **Security, compliance and release**
+   - Use explicit local pairing and authenticated encrypted connections for the Open Print Studio desktop Hub.
+   - Protect credentials with platform secure storage; never expose printer ports publicly.
+   - Maintain AGPL and all third-party licence notices, source-offer/source-availability obligations and attribution for distributed derivatives.
+   - Test slicing output, profile parity, printer-specific G-code, disconnects, stale telemetry, reconnects and command acknowledgements before release.
+
+## Printer integration boundaries
+
+The upstream Orca Mobile documentation describes Moonraker and OctoPrint device support, but does not establish Bambu Lab network control or compatibility with every Klipper-based printer. RatRig, Creality and each Bambu model require separate real-device validation. A printer appearing in a list is not evidence that it is integrated.
 
 ## Brand and visual direction
 
@@ -48,10 +63,8 @@ Initial integration investigation:
 - Charcoal backgrounds and neutral grey panels
 - White primary text and muted grey secondary text
 - No teal or turquoise accents
-- Clear, high-contrast status indicators and large touch targets
+- Large touch targets and accessible contrast
 
-The responsive concept in [prototype.html](./prototype.html) remains a visual reference. Its original printer names, progress, temperatures and file names are illustrative sample data. Controls are demo-only and do not send commands to printers.
+## Licensing and attribution
 
-## Upstream project and licensing review
-
-The community [Orca Mobile project](https://github.com/angelo-hub/orcaslicer) is a possible reference for printer integrations and shared Orca concepts, but it is not an official OrcaSlicer mobile release. Review its current source layout, Android build path and AGPL-3.0-or-later obligations before copying or adapting code. Keep required notices and make corresponding source available if distributing a derivative under the applicable license.
+OrcaSlicer and the upstream mobile work are AGPL-licensed. Before distributing a derivative, review the exact upstream and bundled-component licences, preserve notices and attribution, and meet the applicable corresponding-source and network-use requirements. Commercial distribution does not remove recipients' AGPL rights; obtain qualified licensing review before release.
