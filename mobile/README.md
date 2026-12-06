@@ -2,20 +2,18 @@
 
 Open Print Studio Mobile is an Android-first companion for monitoring and controlling printers configured in the Open Print Studio desktop app. It is a companion, not a second slicer: slicing, printer setup and profile management remain in the desktop application.
 
-## Brand and visual direction
+## Android implementation
 
-The mobile UI follows the Open Print Studio identity:
-- Brand orange: `#FF7A1A`
-- Charcoal backgrounds and neutral grey panels
-- White primary text and muted grey secondary text
-- No teal or turquoise accents
-- Clear, high-contrast status indicators and large touch targets
+The first native Android foundation now lives in [mobile/android](./android/README.md) on the `open-print-studio/android-native-foundation` branch. It uses Kotlin and Jetpack Compose and includes:
+- Native launcher and branded app shell
+- Farm and printer screens listing the four planned machines
+- Files and notifications placeholder screens
+- Explicit “Not paired” states rather than fabricated printer telemetry
+- A GitHub Actions lane to build and upload a debug APK
 
-The responsive concept in [`prototype.html`](./prototype.html) includes Home, Printer details, Files, Printer Farm and Notifications views. Its printer names, progress, temperatures and file names are illustrative sample data. Controls are demo-only and do not send commands to printers.
+This is an early UI/build foundation, not a connected app. It has not yet been verified on a physical Android device. No desktop Hub pairing, live telemetry, camera streaming or printer commands are implemented.
 
-See [ANDROID_PORT_PLAN.md](./ANDROID_PORT_PLAN.md) for the upstream audit, Android build requirements, licensing considerations and staged implementation plan.
-
-## Android-first implementation
+## Product scope
 
 The first installable target is Android. The intended first release is a native companion app focused on:
 - One dashboard for multiple printers
@@ -33,7 +31,7 @@ The planned architecture is an authenticated local connection to an Open Print S
 Initial integration investigation:
 - Klipper/Moonraker is a candidate foundation for compatible machines such as a RatRig running Klipper. The Creality K1 Max integration must be validated against its actual firmware/API before promising support.
 - Bambu Lab H2D and X1 Carbon require a separate integration path. Do not change their network modes or disrupt Bambu Handy as part of initial development.
-- The existing community Orca Mobile project documents Moonraker and OctoPrint device support, but its current project description is iPhone/iPad-focused. Its Android build instructions and native dependencies need to be evaluated before adopting any of its code.
+- The existing community Orca Mobile project documents Moonraker and OctoPrint device support, but its Android build instructions and native dependencies need to be evaluated before adopting any of its code.
 
 ## Security and safety
 
@@ -44,9 +42,15 @@ Initial integration investigation:
 - Require confirmation for destructive actions such as stopping a print.
 - Do not alter printer network settings or Bambu cloud/Handy settings without explicit approval.
 
-## Build status
+## Brand and visual direction
 
-This branch currently contains a branded HTML concept and this implementation plan. It does **not** yet contain a native Android project, APK, desktop Hub, or working printer connections. An APK will only be described as installable after it has been built and tested on an Android device.
+- Brand orange: `#FF7A1A`
+- Charcoal backgrounds and neutral grey panels
+- White primary text and muted grey secondary text
+- No teal or turquoise accents
+- Clear, high-contrast status indicators and large touch targets
+
+The responsive concept in [prototype.html](./prototype.html) remains a visual reference. Its original printer names, progress, temperatures and file names are illustrative sample data. Controls are demo-only and do not send commands to printers.
 
 ## Upstream project and licensing review
 
