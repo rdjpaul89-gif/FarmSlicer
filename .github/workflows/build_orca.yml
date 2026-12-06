@@ -44,6 +44,13 @@ jobs:
         with:
           lfs: 'false'
 
+      - name: Generate unified Open Print Studio desktop artwork
+        if: ${{ !inputs.macos-combine-only }}
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check resvg-py pillow
+          python scripts/generate_brand_assets.py
+
       - name: load cached deps
         if: ${{ !(runner.os == 'macOS' && inputs.macos-combine-only) }}
         uses: actions/cache@v6
