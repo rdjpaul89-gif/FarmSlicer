@@ -1,18 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
   <title id="title">Open Print Studio</title>
-  <desc id="desc">An open orange isometric cube above three print layers on a charcoal field.</desc>
-  <rect x="18" y="18" width="476" height="476" rx="112" fill="#242424"/>
-  <g fill="none" stroke="#FF7A1A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M256 92 386 166 256 241 126 166 256 92Z"/>
-    <path d="M126 166v142l130 76 130-76V166"/>
-    <path d="M256 241v143"/>
-    <path d="m126 237 130 76 130-76"/>
-  </g>
-  <g fill="none" stroke="#F3F3F3" stroke-width="14" stroke-linecap="round" opacity=".96">
-    <path d="M165 346h182"/>
-    <path d="M183 377h146"/>
-    <path d="M202 408h108"/>
-  </g>
-  <circle cx="256" cy="92" r="11" fill="#FF7A1A"/>
+  <rect width="256" height="256" rx="54" fill="#242424"/>
+  <path d="M73 48h110l-18 49h-74z" fill="#fff"/>
+  <path d="M91 97h74l-13 37h-48z" fill="#FF7A1A"/>
+  <path d="M104 134h48l-24 30z" fill="#fff"/>
+  <path d="M128 164v15" stroke="#FF7A1A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M87 192h82" stroke="#FF7A1A" stroke-width="13" stroke-linecap="round"/>
+  <path d="M104 211h48" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"/>
 </svg>
