@@ -567,6 +567,21 @@ jobs:
         # the checkout cpack re-installs from when it builds the NSIS installer.
         run: scripts\build_preset_cache.bat --prune-source "%BUILD_DIR%" "resources\profiles" "%BUILD_DIR%\OrcaSlicer\resources\profiles"
 
+      # Build the Store-ready MSIX from the exact same install tree as the portable
+      # package and NSIS installer. The package is unsigned for Store submission;
+      # local sideloading requires a trusted signing identity.
+      - name: Build Open Print Studio MSIX
+        if: runner.os == 'Windows' && !vars.SELF_HOSTED
+        shell: pwsh
+        env:
+          OPEN_PRINT_STUDIO_MSIX_PUBLISHER_DISPLAY_NAME: ${{ vars.OPEN_PRINT_STUDIO_MSIX_PUBLISHER_DISPLAY_NAME }}
+        run: |
+          $publisherDisplayName = $env:OPEN_PRINT_STUDIO_MSIX_PUBLISHER_DISPLAY_NAME
+          if ([string]::IsNullOrWhiteSpace($publisherDisplayName)) { $publisherDisplayName = 'Open Print Studio' }
+          $output = "$env:BUILD_DIR/Open_Print_Studio_Windows_MSIX_${{ env.ver }}${{ env.ARCH_SUFFIX }}.msix"
+          ./scripts/msix/build_msix.ps1 -InstallDir "$env:BUILD_DIR/OrcaSlicer" -OutputPath $output -Architecture "${{ inputs.arch }}" -PublisherDisplayName $publisherDisplayName
+          if (-not (Test-Path $output) -or (Get-Item $output).Length -eq 0) { throw "MSIX package was not produced: $output" }
+
       # Taken after the build because the token lasts an hour, which covers signing, the installer
       # build and the checks.
       - name: Authenticate to Google Cloud for code signing
@@ -748,6 +763,14 @@ jobs:
         with:
           name: Open_Print_Studio_Windows_${{ env.ver }}${{ env.ARCH_SUFFIX }}
           path: ${{ github.workspace }}/${{ env.BUILD_DIR }}/Open_Print_Studio_Windows_Installer_*.exe
+          if-no-files-found: error
+
+      - name: Upload Open Print Studio MSIX
+        if: runner.os == 'Windows' && !vars.SELF_HOSTED
+        uses: actions/upload-artifact@v7
+        with:
+          name: Open_Print_Studio_Windows_MSIX_${{ env.ver }}${{ env.ARCH_SUFFIX }}
+          path: ${{ github.workspace }}/${{ env.BUILD_DIR }}/Open_Print_Studio_Windows_MSIX_*.msix
           if-no-files-found: error
 
       - name: Upload artifacts Win PDB
