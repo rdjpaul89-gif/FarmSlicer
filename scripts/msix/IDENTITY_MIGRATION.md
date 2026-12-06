@@ -13,8 +13,10 @@ or publisher without the matching certificate and a planned Store/package
 migration can prevent Windows from treating a new package as an upgrade to an
 existing installation.
 
-The friendly `PublisherDisplayName` is set to `Open Print Studio`. It does
-not replace the signing publisher subject.
+The friendly `PublisherDisplayName` defaults to `Open Print Studio`. If the
+actual publisher uses a different friendly/legal display name, configure
+`OPEN_PRINT_STUDIO_MSIX_PUBLISHER_DISPLAY_NAME`. This value does not replace
+the signing publisher subject.
 
 ## Existing user data and integration preserved
 
