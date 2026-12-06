@@ -62,7 +62,8 @@ $ns.AddNamespace('uap', 'http://schemas.microsoft.com/appx/manifest/uap/windows1
 $displayName = $manifestXml.SelectSingleNode('/a:Package/a:Properties/a:DisplayName', $ns).InnerText
 $appDisplayName = $manifestXml.SelectSingleNode('/a:Package/a:Applications/a:Application/uap:VisualElements', $ns).GetAttribute('DisplayName')
 $publisherDisplayName = $manifestXml.SelectSingleNode('/a:Package/a:Properties/a:PublisherDisplayName', $ns).InnerText
-if ($displayName -ne 'Open Print Studio' -or $appDisplayName -ne 'Open Print Studio' -or $publisherDisplayName -ne 'Open Print Studio') { throw 'MSIX package, app, and publisher display names must all be Open Print Studio' }
+if ($displayName -ne 'Open Print Studio' -or $appDisplayName -ne 'Open Print Studio') { throw 'MSIX package and app display names must both be Open Print Studio' }
+if ([string]::IsNullOrWhiteSpace($publisherDisplayName)) { throw 'MSIX publisher display name must not be empty' }
 if (-not $manifest.Contains('$(KnownFolder:RoamingAppData)\OrcaSlicer') -or
     -not $manifest.Contains('<rescap3:MigrationProgId>Orca.Slicer.1</rescap3:MigrationProgId>') -or
     -not $manifest.Contains('<uap:Protocol Name="orcaslicer" />') -or
