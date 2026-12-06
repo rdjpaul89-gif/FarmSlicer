@@ -61,10 +61,13 @@ $ns.AddNamespace('a', 'http://schemas.microsoft.com/appx/manifest/foundation/win
 $ns.AddNamespace('uap', 'http://schemas.microsoft.com/appx/manifest/uap/windows10')
 $displayName = $manifestXml.SelectSingleNode('/a:Package/a:Properties/a:DisplayName', $ns).InnerText
 $appDisplayName = $manifestXml.SelectSingleNode('/a:Package/a:Applications/a:Application/uap:VisualElements', $ns).GetAttribute('DisplayName')
-if ($displayName -ne 'Open Print Studio' -or $appDisplayName -ne 'Open Print Studio') { throw 'MSIX visible names must both be Open Print Studio' }
+$publisherDisplayName = $manifestXml.SelectSingleNode('/a:Package/a:Properties/a:PublisherDisplayName', $ns).InnerText
+if ($displayName -ne 'Open Print Studio' -or $appDisplayName -ne 'Open Print Studio' -or $publisherDisplayName -ne 'Open Print Studio') { throw 'MSIX package, app, and publisher display names must all be Open Print Studio' }
 if (-not $manifest.Contains('$(KnownFolder:RoamingAppData)\OrcaSlicer') -or
     -not $manifest.Contains('<rescap3:MigrationProgId>Orca.Slicer.1</rescap3:MigrationProgId>') -or
-    -not $manifest.Contains('<uap:Protocol Name="orcaslicer" />')) {
+    -not $manifest.Contains('<uap:Protocol Name="orcaslicer" />') -or
+    -not $manifest.Contains('<uap:Protocol Name="openprintstudio" />') -or
+    -not $manifest.Contains('Alias="open-print-studio.exe"')) {
     throw 'MSIX compatibility declarations for settings, file associations, or legacy protocol links are missing'
 }
 Set-Content -Path (Join-Path $StagingDir 'AppxManifest.xml') -Value $manifest -Encoding utf8
