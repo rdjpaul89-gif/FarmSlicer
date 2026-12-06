@@ -75,6 +75,19 @@ def main() -> None:
 
     write_png("OrcaSlicer_192px_grayscale.png", 192, grayscale=True)
 
+    # The embedded web dialogs have two legacy-named logos. Keep their paths
+    # for compatibility, but render them from the same Open Print Studio marks.
+    web_image_dir = ROOT / "resources" / "web" / "image"
+    web_image_dir.mkdir(parents=True, exist_ok=True)
+    render(154).save(web_image_dir / "logo.png", format="PNG", optimize=True)
+    vertical = resvg_py.svg_to_bytes(
+        svg_path=str(IMAGES / "studio_logo.svg"), width=339, height=406
+    )
+    Image.open(io.BytesIO(bytes(vertical))).convert("RGBA").save(
+        web_image_dir / "logo2.png", format="PNG", optimize=True
+    )
+    print("Generated embedded web logos")
+
     for name in ("OrcaSlicer.ico", "OrcaSlicerTitle.ico", "OrcaSlicer-mac_256px.ico"):
         write_ico(name)
 
