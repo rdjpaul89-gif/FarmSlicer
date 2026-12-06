@@ -1,0 +1,58 @@
+# Orca Mobile upstream adoption record
+
+## Pinned baseline
+
+- Upstream repository: https://github.com/angelo-hub/orcaslicer
+- Upstream project: Orca Mobile (community project; unofficial and not endorsed by OrcaSlicer maintainers)
+- Audited branch: `main`
+- Audited commit: `27e37d759cad2987abee6a76a63b47e1e26c177b`
+- Upstream licence reported by GitHub: AGPL-3.0
+- Audit date: 2026-12-06
+- App workspace: `mobile/`
+- Expo / React Native app: `mobile/apps/orca`
+- Nitro native package: `mobile/packages/orca-core`
+- C++ mobile façade: `src/mobile/core`
+- Slicing engine: `libslic3r` and its in-tree dependencies
+
+This is an audit pin, not yet an imported source tree or a claim that Open Print Studio Mobile has been built. Update this pin only after reviewing upstream changes and recording the new baseline.
+
+## Android state at the pinned baseline
+
+The upstream mobile README explicitly marks Android **in progress**. The native slicing core can be built with Android NDK 27.1, but the app uses a placeholder in place of the 3D view; the Vulkan viewport and remaining Android port are tracked upstream in issue #23.
+
+The documented Android requirements and commands are:
+
+- Android SDK, NDK 27.1, JDK 17 or newer
+- Android 10 minimum
+- arm64-v8a only
+- From upstream repository root: `./scripts/build_android_core.sh -x`
+- Copy the generated `build/android-core/.` into `mobile/packages/orca-core/android/libs/OrcaCore/`
+- From `mobile/apps/orca`: `pnpm expo prebuild --platform android` then `pnpm expo run:android`
+
+The upstream README lists Moonraker and OctoPrint device integrations. It explicitly lists Bambu Lab network control as unsupported; Bambu profiles can be used for slicing, but G-code transfer is via desktop or SD card. Do not advertise broader printer control until independently implemented and tested.
+
+## Integration approach
+
+1. Keep this upstream commit pinned as the reproducible reference.
+2. Preserve the upstream mobile workspace and its history/attribution when importing it; do not flatten or rewrite upstream provenance.
+3. Verify whether FarmSlicer shares a compatible OrcaSlicer source ancestry before attempting a merge. The community fork is a very large repository, so do not copy its complete tree blindly.
+4. Bring in the mobile-owned paths and the exact source/core changes they depend on, keeping the root OrcaSlicer engine ancestry clear.
+5. Build the unmodified upstream Android core and app before any Open Print Studio branding or Farm Manager modifications.
+6. Record separate evidence for native core build, APK build, installation, on-device slicing, viewport rendering and printer communication.
+7. Once baseline gates pass, apply Open Print Studio identity (`#FF7A1A`, charcoal, white/grey) and integrate Farm Manager as a section of the same app.
+
+## Product integration constraints
+
+- One Open Print Studio Mobile application; Farm Manager is not a separate app.
+- Reuse OrcaSlicer `libslic3r`, profiles and settings. Do not create a second slicing engine.
+- Do not imply Android viewport readiness until Vulkan rendering is implemented and verified on device.
+- Keep Moonraker/OctoPrint capability claims limited to tested features.
+- Bambu H2D and X1 Carbon require separate protocol research and real-printer validation; do not change user printer modes or interfere with Bambu Handy without explicit approval.
+- Preserve AGPL-3.0 and third-party notices, and maintain a corresponding-source/release compliance process.
+
+## References
+
+- Upstream repository: https://github.com/angelo-hub/orcaslicer
+- Upstream mobile README: https://github.com/angelo-hub/orcaslicer/blob/27e37d759cad2987abee6a76a63b47e1e26c177b/mobile/README.md
+- Mobile core design: https://github.com/angelo-hub/orcaslicer/blob/27e37d759cad2987abee6a76a63b47e1e26c177b/docs/HLSD/mobile.md
+- Android port issue: https://github.com/angelo-hub/orcaslicer/issues/23
