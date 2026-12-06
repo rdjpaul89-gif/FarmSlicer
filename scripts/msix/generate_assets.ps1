@@ -1,15 +1,15 @@
 # Generates the MSIX package logo assets from the master vector logo
 # (resources\images\OpenPrintStudioMark.svg). Each PNG is rendered from
 # the SVG at its exact target size (true per-size vector rasterization, not
-# downscaled from one bitmap), preserving alpha transparency in the corners
-# outside the circle (the manifest uses BackgroundColor="transparent").
+# downscaled from one bitmap), preserving transparency outside the rounded
+# square mark (the manifest uses BackgroundColor="transparent").
 #
 # The MSIX build invokes this script before staging so package tiles always
 # match the current Open Print Studio master mark.
 #
 # Prerequisite: Python 3 with the resvg-py package (pip install resvg-py).
-# It bundles the resvg SVG renderer, needed because the master SVG uses
-# gradients with alpha-fade stops that System.Drawing cannot rasterize.
+# It bundles the resvg SVG renderer so the vector master is rasterized
+# consistently on Windows build agents.
 param(
     [string]$Python = 'python'
 )
