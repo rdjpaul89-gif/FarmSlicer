@@ -13,7 +13,7 @@ The splash screen, light/dark studio marks, horizontal wordmarks and About artwo
 Install Python 3, then run:
 
 ```powershell
-python -m pip install resvg-py pillow
+python -m pip install resvg-py==0.5.0==0.5.0 pillow
 python scripts/generate_brand_assets.py
 ```
 
