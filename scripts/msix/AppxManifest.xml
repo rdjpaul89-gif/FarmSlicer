@@ -41,6 +41,7 @@
   </Resources>
 
   <Applications>
+    <!-- Keep the Application Id/AUMID stable for existing Windows shortcuts and registrations. -->
     <Application Id="OrcaSlicer" Executable="orca-slicer.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="Open Print Studio"
