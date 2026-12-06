@@ -66,3 +66,9 @@ This means the adoption is not just a React Native app copy. We must port the co
 The upstream repository contains an Android Gradle module under `mobile/packages/orca-core/android` and an Android core build script. Its top-level Android-port issue #23 remains open, with the listed work items #24–#33 also open at the time of this audit. The README's Android status and the open tracking issues therefore need to be treated as evolving/incomplete; the only acceptable proof is a reproducible build and device test against the pinned commit.
 
 The upstream Android issue decomposes the remaining work into native dependency/core build, Nitro Android module/APK, Android file handling, shared viewport refactor, Vulkan viewport, memory handling, Python plugin runtime, widgets/notifications, CI and documentation. The viewport and platform-app gaps are material to the product decision: an APK that opens is not yet a full mobile slicer experience.
+
+## First reproducible build attempt
+
+A repository workflow, `.github/workflows/orca-mobile-android-baseline.yml`, now checks out the exact pinned upstream commit in a separate workspace, builds its Android slicing core, installs the mobile workspace dependencies, generates Nitro bindings, prebuilds the Android app and assembles a debug APK. It uploads the APK and core archive as a short-lived CI artifact.
+
+This is deliberately an **upstream baseline** job. It does not yet build Open Print Studio-branded code or include Farm Manager. The first run is queued; its result will determine the next porting step. A green CI build will still need a physical-device installation and slicing/viewport validation.
