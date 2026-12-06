@@ -45,3 +45,5 @@ Farm Manager belongs inside this same mobile app. It should support a multi-prin
 ## Licensing
 
 Preserve AGPL-3.0-or-later obligations and all bundled third-party notices. Record the upstream commit and modifications. Before distributing binaries or offering network-accessible functionality, obtain a qualified review of the applicable corresponding-source, notice and network-use obligations.
+
+The current audit pin and exact Android build limitations are recorded in [UPSTREAM_ORCA_MOBILE.md](./UPSTREAM_ORCA_MOBILE.md). The audited upstream SHA is stored in [orca-mobile-upstream.txt](./orca-mobile-upstream.txt). This does not yet constitute an imported app or a successful build.

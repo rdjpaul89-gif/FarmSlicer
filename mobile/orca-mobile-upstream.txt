@@ -1,0 +1,6 @@
+repository=https://github.com/angelo-hub/orcaslicer
+ref=main
+commit=27e37d759cad2987abee6a76a63b47e1e26c177b
+license=AGPL-3.0
+audit_date=2026-12-06
+status=audit-pin-only-not-yet-imported
