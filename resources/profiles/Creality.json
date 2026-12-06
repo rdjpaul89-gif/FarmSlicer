@@ -1,6 +1,6 @@
 {
 	"name": "Creality",
-	"version": "02.03.02.90",
+	"version": "02.03.02.91",
 	"force_update": "0",
 	"description": "Creality configurations",
 	"machine_model_list": [
@@ -11,6 +11,10 @@
 		{
 			"name": "Creality CR-10 Max",
 			"sub_path": "machine/Creality CR-10 Max.json"
+		},
+		{
+			"name": "Creality CR-10 S5",
+			"sub_path": "machine/Creality CR-10 S5.json"
 		},
 		{
 			"name": "Creality CR-10 SE",
@@ -5005,6 +5009,10 @@
 		{
 			"name": "Creality CR-10 Max 0.4 nozzle",
 			"sub_path": "machine/Creality CR-10 Max 0.4 nozzle.json"
+		},
+		{
+			"name": "Creality CR-10 S5 0.4 nozzle",
+			"sub_path": "machine/Creality CR-10 S5 0.4 nozzle.json"
 		},
 		{
 			"name": "Creality CR-10 SE 0.2 nozzle",

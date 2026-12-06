@@ -1,22 +1,22 @@
 # Generates the MSIX package logo assets from the master vector logo
-# (resources\images\OrcaSlicer_gradient_circle.svg). Each PNG is rendered from
+# (resources\images\OpenPrintStudioMark.svg). Each PNG is rendered from
 # the SVG at its exact target size (true per-size vector rasterization, not
-# downscaled from one bitmap), preserving alpha transparency in the corners
-# outside the circle (the manifest uses BackgroundColor="transparent").
+# downscaled from one bitmap), preserving transparency outside the rounded
+# square mark (the manifest uses BackgroundColor="transparent").
 #
-# Run once locally on Windows (re-run only if the logo changes), then commit
-# the PNGs in assets/. CI never runs this script.
+# The MSIX build invokes this script before staging so package tiles always
+# match the current Open Print Studio master mark.
 #
-# Prerequisite: Python 3 with the resvg-py package (pip install resvg-py).
-# It bundles the resvg SVG renderer, needed because the master SVG uses
-# gradients with alpha-fade stops that System.Drawing cannot rasterize.
+# Prerequisite: Python 3 with the resvg-py package (pip install resvg-py==0.5.0).
+# It bundles the resvg SVG renderer so the vector master is rasterized
+# consistently on Windows build agents.
 param(
     [string]$Python = 'python'
 )
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-$source   = Join-Path $repoRoot 'resources\images\OrcaSlicer_gradient_circle.svg'
+$source   = Join-Path $repoRoot 'resources\images\OpenPrintStudioMark.svg'
 $outDir   = Join-Path $PSScriptRoot 'assets'
 New-Item -ItemType Directory -Force $outDir | Out-Null
 
@@ -42,13 +42,13 @@ for spec in sys.argv[3:]:
     print(f'Wrote {name} ({px}x{px})')
 '@
 
-$renderScript = Join-Path $env:TEMP 'orca_msix_render.py'
+$renderScript = Join-Path $env:TEMP 'open_print_studio_msix_render.py'
 Set-Content -Path $renderScript -Value $py -Encoding utf8
 try {
     $specs = foreach ($name in $sizes.Keys) { "$name=$($sizes[$name])" }
     & $Python $renderScript $source $outDir @specs
     if ($LASTEXITCODE -ne 0) {
-        throw 'resvg render failed. Is resvg-py installed? (pip install resvg-py)'
+        throw 'resvg render failed. Is resvg-py installed? (pip install resvg-py==0.5.0)'
     }
 }
 finally {

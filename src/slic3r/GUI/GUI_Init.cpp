@@ -21,6 +21,7 @@
 #include <ostream>
 #include <exception>
 #include <wx/msgdlg.h>
+#include <wx/event.h>
 
 #include <boost/nowide/iostream.hpp>
 #include <boost/nowide/convert.hpp>
@@ -62,7 +63,6 @@ int GUI_Run(GUI_InitParams &params)
             }
         //}
 
-//      gui->autosave = m_config.opt_string("autosave");
         GUI::GUI_App::SetInstance(gui);
         gui->init_params = &params;
 #ifdef __APPLE__
@@ -86,10 +86,10 @@ int GUI_Run(GUI_InitParams &params)
         return result;
     } catch (const Slic3r::Exception &ex) {
         BOOST_LOG_TRIVIAL(error) << ex.what() << std::endl;
-        wxMessageBox(boost::nowide::widen(ex.what()), _L("Orca Slicer GUI initialization failed"), wxICON_STOP);
+        wxMessageBox(boost::nowide::widen(ex.what()), _L("Open Print Studio GUI initialization failed"), wxICON_STOP);
     } catch (const std::exception &ex) {
         BOOST_LOG_TRIVIAL(error) << ex.what() << std::endl;
-        wxMessageBox(format_wxstr(_L("Fatal error, exception: %1%"), ex.what()), _L("Orca Slicer GUI initialization failed"), wxICON_STOP);
+        wxMessageBox(format_wxstr(_L("Fatal error, exception: %1%"), ex.what()), _L("Open Print Studio fatal error"), wxICON_STOP);
     }
     // error
     return 1;
