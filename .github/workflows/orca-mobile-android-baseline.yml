@@ -74,8 +74,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: pnpm
-          cache-dependency-path: upstream/mobile/pnpm-lock.yaml
 
       - name: Activate upstream pnpm version
         working-directory: upstream/mobile
