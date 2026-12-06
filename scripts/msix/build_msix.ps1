@@ -41,6 +41,18 @@ if ([string]::IsNullOrEmpty($StagingDir)) {
 if (Test-Path $StagingDir) { Remove-Item $StagingDir -Recurse -Force }
 New-Item -ItemType Directory -Force $StagingDir | Out-Null
 
+# Regenerate all MSIX tiles from the branded vector master on every package build.
+# This prevents stale OrcaSlicer artwork from being carried into a newly branded package.
+& (Join-Path $PSScriptRoot 'generate_assets.ps1') -Python 'python'
+if ($LASTEXITCODE -ne 0) { throw "Open Print Studio MSIX artwork generation failed (exit code $LASTEXITCODE)" }
+$assetNames = @('Square150x150Logo.png', 'Square44x44Logo.png', 'Square44x44Logo.targetsize-44_altform-unplated.png', 'StoreLogo.png')
+foreach ($assetName in $assetNames) {
+    $assetPath = Join-Path (Join-Path $PSScriptRoot 'assets') $assetName
+    if (-not (Test-Path $assetPath) -or (Get-Item $assetPath).Length -eq 0) {
+        throw "Required Open Print Studio MSIX asset is missing or empty: $assetPath"
+    }
+}
+
 Copy-Item -Path (Join-Path $InstallDir '*') -Destination $StagingDir -Recurse
 Copy-Item -Path (Join-Path $PSScriptRoot 'assets') -Destination (Join-Path $StagingDir 'Assets') -Recurse
 
