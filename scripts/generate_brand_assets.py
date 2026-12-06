@@ -52,6 +52,11 @@ def write_icns(path: Path) -> None:
 def main() -> None:
     if not MASTER.is_file():
         raise SystemExit(f"Missing Open Print Studio master mark: {MASTER}")
+    master_svg = MASTER.read_text(encoding="utf-8")
+    if "#FF7A1A" not in master_svg:
+        raise SystemExit("The master mark must use the Open Print Studio orange #FF7A1A.")
+    if "#009688" in master_svg.lower() or "#009789" in master_svg.lower():
+        raise SystemExit("Legacy teal branding is not allowed in the master mark.")
 
     png_targets = {
         "OrcaSlicer.png": 154,
