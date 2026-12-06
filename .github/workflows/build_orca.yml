@@ -793,6 +793,7 @@ jobs:
         working-directory: ${{ github.workspace }}
         shell: pwsh
         run: |
+          python -m pip install --disable-pip-version-check resvg-py
           ./scripts/msix/build_msix.ps1 `
             -InstallDir "${{ github.workspace }}/${{ env.BUILD_DIR }}/OrcaSlicer" `
             -OutputPath "${{ github.workspace }}/${{ env.BUILD_DIR }}/Open_Print_Studio_Windows_MSIX_${{ env.ver }}${{ env.ARCH_SUFFIX }}.msix" `
