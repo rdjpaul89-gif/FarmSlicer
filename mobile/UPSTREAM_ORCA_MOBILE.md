@@ -56,3 +56,13 @@ The upstream README lists Moonraker and OctoPrint device integrations. It explic
 - Upstream mobile README: https://github.com/angelo-hub/orcaslicer/blob/27e37d759cad2987abee6a76a63b47e1e26c177b/mobile/README.md
 - Mobile core design: https://github.com/angelo-hub/orcaslicer/blob/27e37d759cad2987abee6a76a63b47e1e26c177b/docs/HLSD/mobile.md
 - Android port issue: https://github.com/angelo-hub/orcaslicer/issues/23
+
+## Repository compatibility check (2026-12-06)
+
+FarmSlicer is itself a fork of `OrcaSlicer/OrcaSlicer` under AGPL-3.0, so it already carries the desktop OrcaSlicer source tree. However, the audited FarmSlicer branch does **not** currently contain the community mobile-owned paths: `mobile/apps/orca`, `mobile/packages/orca-core`, `src/mobile/core` or `scripts/build_android_core.sh`.
+
+This means the adoption is not just a React Native app copy. We must port the community fork's mobile façade, build scripts, dependency recipes, native bridge and app workspace onto the FarmSlicer OrcaSlicer base. The existing desktop fork relationship is useful, but does not prove the two forks are at an identical upstream base or that their changes merge cleanly.
+
+The upstream repository contains an Android Gradle module under `mobile/packages/orca-core/android` and an Android core build script. Its top-level Android-port issue #23 remains open, with the listed work items #24–#33 also open at the time of this audit. The README's Android status and the open tracking issues therefore need to be treated as evolving/incomplete; the only acceptable proof is a reproducible build and device test against the pinned commit.
+
+The upstream Android issue decomposes the remaining work into native dependency/core build, Nitro Android module/APK, Android file handling, shared viewport refactor, Vulkan viewport, memory handling, Python plugin runtime, widgets/notifications, CI and documentation. The viewport and platform-app gaps are material to the product decision: an APK that opens is not yet a full mobile slicer experience.
