@@ -1,54 +1,47 @@
-# Android implementation plan
+# Android port plan — OrcaSlicer-based Open Print Studio Mobile
 
-## Current milestone: native Android foundation
+## Product decision
 
-A separate implementation branch, `open-print-studio/android-native-foundation`, now contains a Kotlin / Jetpack Compose Android project under `mobile/android`. It includes the launcher, branded shell, Farm and Printers views, and placeholder Files and Alerts views. The four planned printer models are listed as unpaired. No sample telemetry is presented as live data.
+Android is to be a mobile build of the OrcaSlicer-based Open Print Studio Mobile product, not a Kotlin-only printer dashboard. The app must reuse OrcaSlicer's real slicing engine, profiles and slicing behaviour. Farm Manager is integrated into the same mobile product.
 
-A GitHub Actions workflow builds a debug APK. The first CI result must be checked before claiming the project builds. Even after CI succeeds, a physical-device install and smoke test are still required.
+## Primary upstream candidate
 
-This milestone does not include Hub pairing, live printer monitoring, camera streaming, file transfer or printer control.
+Audit and build [angelo-hub/orcaslicer — Orca Mobile](https://github.com/angelo-hub/orcaslicer) first. Its documented architecture is:
 
-## Upstream audit
+- `mobile/apps/orca`: Expo / React Native app
+- `mobile/packages/orca-core`: Nitro module
+- `src/mobile/core`: thin C++ façade over `libslic3r`
+- Android native core built with the Android NDK
 
-The community Orca Mobile repository is a potential reference, not an adopted dependency. Before copying or adapting code:
-- Pin and review the exact upstream commit.
-- Review its Android build workflow, app config, dependencies and native module.
-- Confirm license notices, attribution and source-distribution obligations.
-- Keep the Open Print Studio mobile companion distinct from any mobile slicer effort.
+The upstream README describes Android as in progress, with the core build available but viewport and remaining platform work still needing verification. Pin the exact upstream commit before integration. Do not silently substitute a different Android port or copy code without preserving its licence and history.
 
-The upstream project documents Moonraker and OctoPrint printer connections, but Bambu Lab network control is not supported there. It does not establish that the Creality K1 Max works with this integration; that must be tested against the printer's firmware/API.
+## Existing Kotlin project
 
-## Proposed implementation sequence
+`mobile/android` is a temporary Kotlin / Jetpack Compose CI scaffold. Its successful debug APK proves only that this separate shell compiles. It does not contain OrcaSlicer's engine, React Native app, slicing, profiles or 3D toolpath viewport. Do not treat it as the main app or continue feature development there. Keep it clearly labelled as a scaffold until it can be retired or repurposed without confusing the product direction.
 
-1. **Foundation and compliance**
-   - Complete the native Android build and verify it on a physical phone.
-   - Pin any upstream components before adapting them; do not copy isolated files without their history and notices.
-2. **Open Print Studio identity**
-   - App display name: Open Print Studio.
-   - Brand orange: `#FF7A1A`; charcoal surfaces; neutral greys; high-contrast text.
-   - Add adaptive Android icon and splash assets.
-   - Keep upstream attribution and required license notices in About / open-source notices.
-3. **Desktop Hub and pairing**
-   - Define a narrow, versioned API in the desktop application.
-   - Implement authenticated, encrypted local pairing; no public internet exposure of printer ports.
-   - Store credentials using Android Keystore-backed storage.
-4. **Printer monitoring**
-   - Implement Moonraker adapter first for a confirmed Klipper printer.
-   - Validate the Creality K1 Max separately.
-   - Show only capabilities the adapter reports.
-5. **Print actions and Bambu**
-   - Add pause/resume/cancel and file upload/start only after monitoring is stable.
-   - Design separate Bambu integrations for H2D and X1 Carbon without changing Bambu Handy or printer network settings.
-6. **Security and release**
-   - Require confirmation for destructive actions.
-   - Test disconnects, stale telemetry, reconnects, unsupported commands and authentication failures.
-   - Sign and test a release build before describing it as production-ready.
+## Required audit and proof gates
 
-## Printer list in the first UI
+1. Record the upstream repository URL, exact commit SHA, licence and submodule/dependency state.
+2. Review the React Native app, Nitro bridge, C++ façade, Android Gradle configuration, NDK/CMake scripts, native dependencies and Android CI.
+3. Build the upstream Android slicing core independently, then build and install the upstream React Native Android app.
+4. Capture build logs and artifact metadata. A core archive build is not the same as a complete app build; an APK build is not the same as a successful on-device slicing test.
+5. Install on a physical Android device and verify model import, printer/profile selection, slicing, G-code generation and preview. Test at least one known-good profile and compare output against desktop OrcaSlicer.
+6. Document Android viewport gaps and upstream issue status before planning the Open Print Studio adaptation.
 
-- Creality K1 Max
-- RatRig V-Core 4.1 Hybrid
-- Bambu Lab H2D
-- Bambu Lab X1 Carbon
+## Product implementation sequence
 
-Listing a model in the UI does not mean its integration is implemented or supported yet.
+1. Upstream audit and reproducible baseline build.
+2. Integrate the upstream mobile workspace and native slicing core.
+3. Apply Open Print Studio branding and product navigation while retaining upstream attribution.
+4. Adapt Prepare, Preview, Project and Device for phones and tablets.
+5. Add the integrated Farm Manager area and authenticated local Hub pairing.
+6. Implement and validate printer adapters individually; do not assume shared protocols.
+7. Add secure release signing, licence notices/source compliance and device test coverage.
+
+## Farm Manager scope
+
+Farm Manager belongs inside this same mobile app. It should support a multi-printer overview and expose only tested capabilities. Moonraker is the first candidate integration for a confirmed Klipper printer. Creality K1 Max and Bambu Lab H2D / X1 Carbon each need independent protocol and firmware validation. Do not change Bambu network settings or disrupt Bambu Handy without explicit approval. Controls must fail closed on unknown state, unsupported commands or stale telemetry.
+
+## Licensing
+
+Preserve AGPL-3.0-or-later obligations and all bundled third-party notices. Record the upstream commit and modifications. Before distributing binaries or offering network-accessible functionality, obtain a qualified review of the applicable corresponding-source, notice and network-use obligations.
