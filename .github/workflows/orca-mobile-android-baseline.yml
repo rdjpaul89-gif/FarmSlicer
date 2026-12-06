@@ -9,13 +9,14 @@ on:
       - .github/workflows/orca-mobile-android-baseline.yml
       - mobile/UPSTREAM_ORCA_MOBILE.md
       - mobile/orca-mobile-upstream.txt
+      - mobile/UPSTREAM_ORCA_MOBILE.md
 
 permissions:
   contents: read
 
 concurrency:
   group: orca-mobile-android-baseline-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-upstream-android:
