@@ -1,21 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" role="img" aria-labelledby="title">
   <title id="title">Open Print Studio</title>
-  <defs>
-    <g id="mark">
-      <rect x="0" y="0" width="160" height="160" rx="36" fill="#242424"/>
-      <g fill="none" stroke="#FF7A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M80 25 126 51 80 78 34 51 80 25Z"/>
-        <path d="M34 51v50l46 27 46-27V51"/>
-        <path d="M80 78v50"/>
-        <path d="m34 76 46 27 46-27"/>
-      </g>
-      <g fill="none" stroke="#F3F3F3" stroke-width="5" stroke-linecap="round">
-        <path d="M48 112h64"/><path d="M54 124h52"/><path d="M60 136h40"/>
-      </g>
-    </g>
-  </defs>
-  <use href="#mark" x="160" y="44"/>
+  <rect x="160" y="54" width="160" height="160" rx="34" fill="#242424"/>
+  <path d="M205 88h70l-11 31h-48z" fill="#fff"/>
+  <path d="M216 119h48l-8 24h-32z" fill="#FF7A1A"/>
+  <path d="M224 143h32l-16 20z" fill="#fff"/>
+  <path d="M240 163v8" stroke="#FF7A1A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M213 182h54" stroke="#FF7A1A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M224 194h32" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
   <text x="240" y="270" text-anchor="middle" fill="#F3F3F3" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="1.2">OPEN PRINT STUDIO</text>
   <rect x="184" y="292" width="112" height="4" rx="2" fill="#FF7A1A"/>
   <text x="240" y="333" text-anchor="middle" fill="#B8B8B8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.4">ONE PLATFORM</text>
