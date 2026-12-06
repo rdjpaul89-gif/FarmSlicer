@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Open Print Studio</title>
+  <rect x="18" y="18" width="476" height="476" rx="112" fill="#242424"/>
+  <g fill="none" stroke="#FF7A1A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 92 386 166 256 241 126 166 256 92Z"/>
+    <path d="M126 166v142l130 76 130-76V166"/>
+    <path d="M256 241v143"/>
+    <path d="m126 237 130 76 130-76"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round">
+    <path d="M165 346h182"/><path d="M183 377h146"/><path d="M202 408h108"/>
+  </g>
+</svg>
