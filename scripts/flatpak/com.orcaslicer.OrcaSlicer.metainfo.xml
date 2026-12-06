@@ -2,8 +2,8 @@
 <component type="desktop">
     <id>com.orcaslicer.OrcaSlicer</id>
     <launchable type="desktop-id">com.orcaslicer.OrcaSlicer.desktop</launchable>
-    <name>OrcaSlicer</name>
-    <summary>Get even more perfect prints!</summary>
+    <name>Open Print Studio</name>
+    <summary>One platform, from design to print farm.</summary>
     <developer id="com.orcaslicer">
         <name>SoftFever</name>
     </developer>
@@ -33,16 +33,16 @@
         </screenshot>
     </screenshots>
     <description>
-        <p>OrcaSlicer is a powerful, free and open-source 3D printer slicer with cutting-edge
-            features for FDM printing. It supports a wide range of printers from manufacturers
-            including Bambu Lab, Prusa, Voron, Creality, and many more.</p>
-        <p>Key features include advanced calibration tools, adaptive layer heights, tree supports,
-            multi-material support, and an intuitive interface for both beginners and experts.
-            OrcaSlicer also provides built-in network printing capabilities for compatible printers.</p>
+        <p>Open Print Studio is an open-source 3D-printing application built on the OrcaSlicer slicing
+            engine. It brings model preparation, slicing, preview and device workflows together
+            under one product identity.</p>
+        <p>Its integrated Farm Manager workspace is being developed for supported printer
+            integrations. Upstream OrcaSlicer functionality, profiles and required attribution
+            remain part of this distribution.</p>
     </description>
     <branding>
-        <color type="primary" scheme_preference="light">#009688</color>
-        <color type="primary" scheme_preference="dark">#00695C</color>
+        <color type="primary" scheme_preference="light">#FF7A1A</color>
+        <color type="primary" scheme_preference="dark">#FF7A1A</color>
     </branding>
     <releases>
         <release version="2.6.0-dev" date="2026-11-06" type="development">
