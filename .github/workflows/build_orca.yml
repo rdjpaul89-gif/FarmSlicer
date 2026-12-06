@@ -48,7 +48,7 @@ jobs:
         if: ${{ !inputs.macos-combine-only }}
         shell: bash
         run: |
-          python -m pip install --disable-pip-version-check resvg-py==0.5.0 pillow
+          python -m pip install --disable-pip-version-check -r scripts/brand-assets-requirements.txt
           python scripts/generate_brand_assets.py
 
       - name: load cached deps
