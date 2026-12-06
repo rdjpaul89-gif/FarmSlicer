@@ -68,3 +68,5 @@ The upstream Orca Mobile documentation describes Moonraker and OctoPrint device 
 ## Licensing and attribution
 
 OrcaSlicer and the upstream mobile work are AGPL-licensed. Before distributing a derivative, review the exact upstream and bundled-component licences, preserve notices and attribution, and meet the applicable corresponding-source and network-use requirements. Commercial distribution does not remove recipients' AGPL rights; obtain qualified licensing review before release.
+
+The pinned upstream audit and Android readiness findings are recorded in [UPSTREAM_ORCA_MOBILE.md](./UPSTREAM_ORCA_MOBILE.md); the exact audited commit is in [orca-mobile-upstream.txt](./orca-mobile-upstream.txt). This pin is an audit reference only: upstream source has not yet been imported or built in this repository.
