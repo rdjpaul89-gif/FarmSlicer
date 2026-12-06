@@ -18,9 +18,9 @@ This is an audit pin, not yet an imported source tree or a claim that Open Print
 
 ## Android state at the pinned baseline
 
-The upstream mobile README explicitly marks Android **in progress**. The native slicing core can be built with Android NDK 27.1, but the app uses a placeholder in place of the 3D view; the Vulkan viewport and remaining Android port are tracked upstream in issue #23.
+The upstream mobile README explicitly marks Android **in progress**. At the pinned commit, an Android core build script and dependency recipe exist, as do early Android Nitro Gradle/CMake scaffolding files. The README says the core builds and the app runs with a placeholder in place of the 3D view. The Vulkan viewport and remaining Android port are tracked upstream in issue #23. The issue's opening summary still describes an earlier pre-Android-module state, so the README and pinned source tree are the better description of what is present.
 
-The documented Android requirements and commands are:
+The documented Android requirements and commands for the native core and app bootstrap are:
 
 - Android SDK, NDK 27.1, JDK 17 or newer
 - Android 10 minimum
@@ -72,3 +72,27 @@ The upstream Android issue decomposes the remaining work into native dependency/
 A repository workflow, `.github/workflows/orca-mobile-android-baseline.yml`, now checks out the exact pinned upstream commit in a separate workspace, builds its Android slicing core, installs the mobile workspace dependencies, generates Nitro bindings, prebuilds the Android app and assembles a debug APK. It uploads the APK and core archive as a short-lived CI artifact.
 
 This is deliberately an **upstream baseline** job. It does not yet build Open Print Studio-branded code or include Farm Manager. The first run is queued; its result will determine the next porting step. A green CI build will still need a physical-device installation and slicing/viewport validation.
+
+## Refined Android gap assessment at the pinned commit
+
+The release notes for the pinned beta commit include two Android milestones: an NDK slicing-core build and an Android module / app build. The pinned source tree contains:
+
+- `scripts/build_android_core.sh` and `deps/deps-android.cmake` for the NDK core build.
+- An Android Gradle/CMake directory under `mobile/packages/orca-core/android`, including an early C++ adapter.
+- An Android app configuration path in the Expo app.
+
+These are meaningful foundations, but they are not feature parity. The Android native package still lacks the complete Kotlin/Java Nitro implementation and native viewport implementation present on iOS. The viewport spec is iOS-only, and the iOS renderer is Objective-C++/Metal. The app also needs Android-specific file/intent/network behaviour, platform replacements for iOS-only APIs and reliable lifecycle/memory handling.
+
+The upstream issue #23 describes the missing work as a sequence: (A1) core build; (A2) Nitro Android module and first installable APK; (A3) Android app platform fixes; (A4) split the renderer into a shared C++ core and Metal backend; (A5) Kotlin HybridView with Vulkan backend; (A6) Android memory watchdog/thread limit; (A7) Android Python plugin runtime; (A8) widgets/ongoing notification; (A9) CI; (A10) documentation. At the pinned commit, A1 and some of A2/A9 scaffolding are present, while the complete Android view, viewport, and production app parity remain unfinished.
+
+The practical completion order for Open Print Studio is therefore:
+1. Prove the pinned core and APK build in our CI, fixing our CI integration where necessary.
+2. Complete Android Nitro module registration and first installable app without a viewport.
+3. Port Android file handling, content URI support, permissions and network security.
+4. Extract renderer data preparation / geometry handling into shared C++ independent of Metal.
+5. Implement a Vulkan 1.1 Android renderer and Kotlin HybridView, with camera gestures, bed/model mesh, toolpath preview, layer visibility and safe GPU buffer lifecycle.
+6. Add Android memory pressure handling and bound worker/thread use.
+7. Add plugin runtime and Android widgets/notifications only after the core slicing and viewport gates pass.
+8. Test on real arm64 Android hardware across at least two GPU vendors where possible; emulator success alone is insufficient.
+
+The Android viewport must not be represented by a decorative placeholder. It must render the actual model meshes and toolpath data exposed by the shared Orca Mobile C++ façade, with geometry staying native rather than copied through the JavaScript bridge.
