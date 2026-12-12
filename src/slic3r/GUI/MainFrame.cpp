@@ -25,6 +25,7 @@
 #include "slic3r/GUI/Monitor.hpp"
 #include "slic3r/GUI/PrinterWebView.hpp"
 #include "slic3r/GUI/MultiMachinePage.hpp"
+#include "slic3r/GUI/PrintFarmManagerPanel.hpp"
 #include "slic3r/GUI/CalibrationPanel.hpp"
 #include "slic3r/GUI/ReleaseNote.hpp"
 #include "slic3r/GUI/GUI.hpp"
@@ -1688,6 +1689,13 @@ void MainFrame::init_tabpanel() {
         // TODO: change the bitmap
         m_tabpanel->AddPage(TAB_ID_MULTI_DEVICE, m_multi_machine_page, _L("Multi-device"), "tab_multi_active");
     }
+
+    // Farm Manager is separate from the legacy Multi-device task pages. It starts as a
+    // read-only view of printers discovered by DeviceManager; sending is enabled only
+    // after a printer-specific adapter has been validated.
+    m_farm_manager_page = new LazyPage<PrintFarmManagerPanel>(m_tabpanel, TAB_ID_FARM_MANAGER, 45);
+    m_lazy_pages.push_back(m_farm_manager_page);
+    m_tabpanel->AddPage(TAB_ID_FARM_MANAGER, m_farm_manager_page, _L("Farm Manager"), "tab_multi_active");
 
     m_project_page = new LazyPage<ProjectPanel>(m_tabpanel, TAB_ID_PROJECT, 60);
     m_lazy_pages.push_back(m_project_page);
