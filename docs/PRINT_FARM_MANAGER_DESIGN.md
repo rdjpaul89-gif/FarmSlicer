@@ -106,6 +106,61 @@ The normal single-printer workflow must expose the same live AMS synchronisation
 - Verify behaviour against the supported Bambu models independently, including X1 Carbon and H2D.
 - The single-printer Sync action remains available and useful even when Farm Manager multi-printer dispatch is not yet implemented.
 
+## Filament profile catalogue audit (PR branch snapshot)
+
+An audit of the recursive Git tree at commit `044fc5713efe1677c243a522419ab2cde3ad4a7f` found 9,078 filament JSON profile files across 55 top-level printer/profile vendor directories. These are file counts, not unique material counts: they include printer-specific copies, nozzle variants and inherited profile variants.
+
+The tree also contains an `OrcaFilamentLibrary` collection with 1,441 filament JSON files, including nested manufacturer collections for Polymaker, SUNLU, eSUN, Overture and other brands. This is an important existing source of manufacturer coverage; it should be audited and reused rather than duplicated blindly.
+
+### Brand coverage found in the repository
+
+Approximate distinct product-name groups below are obtained by grouping profile filenames before their printer / nozzle suffix. File totals include copies for different printers and nozzle sizes.
+
+| Manufacturer | Profile files | Product-name groups |
+|---|---:|---:|
+| Polymaker | 486 | 67 |
+| Prusament | 130 | 8 |
+| SUNLU | 104 | 8 |
+| eSUN | 42 | 17 |
+| Overture | 203 | 12 |
+| Hatchbox | 111 | 3 |
+| Eryone | 44 | 29 |
+| FormFutura | 24 | 8 |
+| JAYO | 15 | 3 |
+| Fillamentum | 1 | 1 |
+| Extrudr | 5 | 1 |
+
+Other manufacturer profile families are also present, including Bambu, Creality, Elegoo, Anycubic, Flashforge, Qidi, Prusa and many more. The repository has 55 top-level printer/profile vendor directories; this is not a count of filament brands.
+
+### Relevant Bambu printer coverage
+
+The following counts are profile JSON files whose filenames target the named Bambu printer. They include nozzle variants and should not be read as counts of unique material recipes.
+
+| Brand | H2D profile files | X1 Carbon (X1C) profile files |
+|---|---:|---:|
+| Bambu | 259 | 114 |
+| Polymaker | 7 | 45 |
+| SUNLU | 0 | 13 |
+| eSUN | 4 | 2 |
+| Overture | 8 | 20 |
+| Prusament | 0 | 0 |
+| Hatchbox | 0 | 0 |
+
+The Polymaker H2D profiles cover Fiberon PA12-CF, PA6-CF, PA6-GF, PA612-CF, PET-CF, PETG-ESD and PETG-rCF. X1C has a wider Polymaker set including Fiberon and Panchroma / PolyLite / HT-PLA families.
+
+The H2D branch has a Bambu PLA+ profile and two Overture product families (Matte PLA and PLA), but no SUNLU-specific H2D profile was found in this snapshot. X1C has seven SUNLU product-name groups and one eSUN product family (PLA+). Prusament profiles are present in the Prusa profile collection, but no H2D- or X1C-targeted Prusament profile was found. Hatchbox profiles are present elsewhere in the tree, but none target these two Bambu printers in this snapshot.
+
+### Audit conclusions and next work
+
+1. Do not treat the catalogue as missing broad brand support: Polymaker, Prusament, SUNLU, eSUN and Overture already have profiles in the repository.
+2. Prioritise filling the specific Bambu H2D / X1C gaps above, especially SUNLU on H2D and Prusament on both Bambu machines, subject to trustworthy source data and validation.
+3. Preserve the upstream profile's printer, nozzle, filament and process compatibility constraints. A profile for a Prusa or Qidi machine is not automatically a validated Bambu profile.
+4. Reuse the Orca filament library and existing manufacturer profiles where their inheritance and compatibility are correct. Avoid adding duplicate presets with slightly different names.
+5. Distinguish profile availability from hardware validation. Presence in the tree does not prove that a profile has been tested on the user's printer, nozzle, AMS path or actual spool.
+6. Before importing or updating large profile sets, verify upstream provenance, licence / attribution requirements, profile inheritance and update process. Never overwrite user-edited presets silently.
+
+This audit is a repository inventory only. It does not claim that every listed profile is enabled in the UI, is suitable for every printer, or has been physically test-printed.
+ 
 ## Filament manufacturer and profile coverage
 
 Open Print Studio should support a broad, practical catalogue of reputable filament manufacturers, prioritising commonly used brands rather than limiting the application to Bambu-branded material. The catalogue should be extensible and should reuse validated upstream profiles where licensing and maintenance allow.
