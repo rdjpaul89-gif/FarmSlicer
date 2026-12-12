@@ -109,7 +109,7 @@ void PrintFarmManagerPanel::refresh_printers()
             printers[entry.first] = entry.second;
     for (const auto& entry : manager->get_local_machinelist())
         if (entry.second != nullptr &&
-            (agent_id.empty() || entry.second->printer_agent_id.empty() || entry.second->printer_agent_id == agent_id))
+            (agent_id.empty() || entry.second->printer_agent_id == agent_id))
             printers[entry.first] = entry.second;
 
     for (const auto& entry : printers) {
