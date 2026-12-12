@@ -87,6 +87,25 @@ Unknown information must not be treated as a pass.
 - Present a clear setup explanation for LAN-only mode and Developer Mode where required by the supported protocol / firmware.
 - Verify the X1 Carbon and H2D separately; support for one does not automatically prove support for the other.
 
+## Shared AMS sync for single-printer and farm workflows
+
+The normal single-printer workflow must expose the same live AMS synchronisation behaviour as Farm Manager. Both interfaces must call a shared device-data synchronisation service rather than implementing separate colour / slot logic.
+
+### Single-printer Sync behaviour
+- A user-initiated Sync reads the connected printer's current material-system inventory and reported slot data.
+- Update slicer filament colour swatches from the device-reported slot colours, preserving the actual reported colour values rather than substituting generic palette colours.
+- Refresh filament type, material identifiers and slot occupancy when the device API provides them.
+- For multi-nozzle printers such as H2D, refresh the current nozzle / tool to material-system mapping from the live synced configuration.
+- Make the source and freshness of synced values clear. Missing or unsupported fields remain unknown; do not fabricate colour, material, slot or mapping values.
+- Do not silently overwrite unrelated user filament presets, process settings, machine settings or manually configured values that are not part of the AMS sync contract.
+- Report partial sync failures clearly and retain last-known values only when marked stale; a failed sync must not present old values as newly synced.
+
+### Shared implementation
+- Use one shared synchronisation/data model for the single-printer UI and Farm Manager.
+- Keep device-reported AMS slot colours and metadata distinct from slicer preset definitions. Map device data into the UI without mutating unrelated preset data.
+- Verify behaviour against the supported Bambu models independently, including X1 Carbon and H2D.
+- The single-printer Sync action remains available and useful even when Farm Manager multi-printer dispatch is not yet implemented.
+
 ## Dynamic printer and material-system topology
 
 Farm Manager must model printers and their attached material systems independently. An AMS is equipment attached to a printer; it is not itself a printer and must not be permanently bound to a nozzle by a hard-coded left/right rule.
