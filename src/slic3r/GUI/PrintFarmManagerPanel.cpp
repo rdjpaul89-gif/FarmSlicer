@@ -3,12 +3,21 @@
 #include "GUI_App.hpp"
 #include "DeviceCore/DevManager.h"
 #include "DeviceManager.hpp"
+#include "I18N.hpp"
+#include "libslic3r/Utils.hpp"
 
 #include <wx/button.h>
 #include <wx/listbox.h>
 #include <wx/sizer.h>
 #include <wx/stattext.h>
 #include <wx/colour.h>
+#include <wx/defs.h>
+#include <wx/event.h>
+#include <wx/font.h>
+#include <wx/gdicmn.h>
+#include <wx/panel.h>
+#include <wx/string.h>
+#include <wx/timer.h>
 
 #include <map>
 #include <string>
@@ -122,7 +131,11 @@ void PrintFarmManagerPanel::refresh_printers()
         m_printer_list->Append(label);
     }
 
-    m_summary->SetLabel(wxString::Format(_L("%zu printer(s) discovered"), printers.size()));
+    if (printers.empty())
+        m_summary->SetLabel(_L("No printers discovered. Connect or pair a printer, then refresh."));
+    else
+        m_summary->SetLabel(wxString::Format(_L("%llu printer(s) discovered"),
+            static_cast<unsigned long long>(printers.size())));
     m_printer_list->Thaw();
     Layout();
 }
