@@ -106,6 +106,33 @@ The normal single-printer workflow must expose the same live AMS synchronisation
 - Verify behaviour against the supported Bambu models independently, including X1 Carbon and H2D.
 - The single-printer Sync action remains available and useful even when Farm Manager multi-printer dispatch is not yet implemented.
 
+## Filament manufacturer and profile coverage
+
+Open Print Studio should support a broad, practical catalogue of reputable filament manufacturers, prioritising commonly used brands rather than limiting the application to Bambu-branded material. The catalogue should be extensible and should reuse validated upstream profiles where licensing and maintenance allow.
+
+### Initial manufacturer priorities
+- Bambu Lab: retain device/RFID-aware identification and the existing Bambu material workflow.
+- Polymaker.
+- Prusament / Prusa Polymers.
+- SUNLU.
+- eSUN.
+- Overture.
+- Hatchbox.
+- Other established manufacturers can be added as their profiles are available and validated.
+
+This is a prioritisation list, not a claim that every brand-specific preset is already bundled or validated in this branch.
+
+### Profile and sync behaviour
+- Audit the actual bundled profile catalogue before adding profiles; distinguish generic material presets from manufacturer-specific presets and from RFID metadata reported by a printer.
+- Prefer importing or synchronising maintained upstream manufacturer profiles over hand-authoring large collections of unverified settings.
+- Keep brand, product line, material family, colour and optional spool metadata distinct. A brand name alone must never determine print temperatures or other process settings.
+- Provide a sensible generic material fallback when a manufacturer/product preset is unavailable, while allowing users to import, clone and customise profiles.
+- Do not overwrite user-edited profiles when updating bundled or upstream presets. Preserve provenance and make profile updates reviewable.
+- RFID data should populate the device-reported spool identity and slot colour where available; it must not silently replace the user's selected process profile or unrelated filament settings.
+- Third-party spools without RFID must remain first-class: allow manual brand/product selection or a user-defined spool, and keep device-reported facts separate from user-entered metadata.
+- Do not infer a spool's exact formulation from its colour, brand, or broad material family. Missing product-specific data remains unknown or uses an explicitly selected generic preset.
+- Validate manufacturer profiles against supported printer/nozzle/material limits before presenting them as recommended for a particular machine.
+
 ## Dynamic printer and material-system topology
 
 Farm Manager must model printers and their attached material systems independently. An AMS is equipment attached to a printer; it is not itself a printer and must not be permanently bound to a nozzle by a hard-coded left/right rule.
