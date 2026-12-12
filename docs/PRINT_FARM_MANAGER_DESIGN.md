@@ -87,6 +87,30 @@ Unknown information must not be treated as a pass.
 - Present a clear setup explanation for LAN-only mode and Developer Mode where required by the supported protocol / firmware.
 - Verify the X1 Carbon and H2D separately; support for one does not automatically prove support for the other.
 
+## Dynamic printer and material-system topology
+
+Farm Manager must model printers and their attached material systems independently. An AMS is equipment attached to a printer; it is not itself a printer and must not be permanently bound to a nozzle by a hard-coded left/right rule.
+
+### H2D requirements
+- Represent the H2D as one printer with two independently configurable nozzles.
+- Track its AMS 2 Pro and AMS HT as distinct material systems, including their own filament-slot and capability information where the connected printer exposes it.
+- Resolve the current nozzle-to-material-system mapping from the live printer configuration after each successful sync.
+- Treat the synced printer configuration as authoritative. If the user changes nozzle assignments in the slicer and re-syncs, refresh the mapping rather than preserving an old assignment.
+- Never assume the AMS 2 Pro is permanently on the left or right nozzle, or that the AMS HT is permanently on either side.
+- If the live mapping is unavailable or stale, show it as unknown / awaiting sync; do not infer it.
+
+### X1 Carbon requirements
+- Represent the X1 Carbon's attached AMS 2 Pro as a separate material-system accessory.
+- Preserve AMS 2 Pro capabilities such as filament drying and its additional power connection as equipment capabilities / connection details, not as extra printers.
+- Only display live drying state, power state or filament details when those values are actually available from the supported device interface; distinguish unavailable telemetry from an inactive feature.
+
+### Extensible equipment model
+- Use stable accessory identity and type/capability records, with relationships to the owning printer and live nozzle/tool assignments kept as refreshable configuration data.
+- Do not encode a fixed nozzle-to-AMS relationship in printer model definitions or UI labels.
+- Refresh accessory inventory, capabilities, slot data and tool mappings on sync; preserve last-known values only when clearly marked stale and timestamped.
+- Keep device-reported facts separate from user-entered labels and inferred compatibility.
+- The same model should accommodate future material systems and accessories without treating every accessory as an AMS or assuming a fixed nozzle count.
+
 ## RatRig scope
 
 RatRig V-Core 4.1 Hybrid profiles exist in the branch, but they were provisionally derived from V-Core 4 Hybrid profiles and still need hardware-spec validation. Do not advertise RatRig farm sending as supported until a real connection / upload adapter and validated machine profile are available.
