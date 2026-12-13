@@ -114,7 +114,7 @@ void PrintFarmManagerPanel::refresh_printers()
 
     for (const auto& entry : printers) {
         MachineObject* printer = entry.second;
-        const wxString name = from_u8(printer->get_dev_name());
+        const wxString name = wxString::FromUTF8(printer->get_dev_name().c_str());
         const wxString model = printer->get_printer_type_display_str();
         wxString state;
         if (printer->is_in_printing())
