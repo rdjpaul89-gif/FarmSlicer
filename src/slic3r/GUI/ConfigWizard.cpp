@@ -49,6 +49,7 @@
 #include <wx/string.h>
 #include <wx/textctrl.h>
 #include <wx/dcclient.h>
+#include <wx/dcbuffer.h>
 #include <wx/statbmp.h>
 #include <wx/checkbox.h>
 #include <wx/statline.h>
@@ -229,6 +230,93 @@ struct PrinterPickerEvent : public wxEvent
 wxDEFINE_EVENT(EVT_PRINTER_PICK, PrinterPickerEvent);
 
 const std::string PrinterPicker::PRINTER_PLACEHOLDER = "printer_placeholder.png";
+
+PrinterPicker::Checkbox::Checkbox(wxWindow *parent, const wxString &label,
+                                  const std::string &model, const std::string &variant)
+    : wxPanel(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxWANTS_CHARS)
+    , model(model)
+    , variant(variant)
+    , m_label(label)
+{
+    SetName(label);
+    SetToolTip(label);
+    SetBackgroundColour(parent ? parent->GetBackgroundColour() : *wxWHITE);
+    SetBackgroundStyle(wxBG_STYLE_PAINT);
+    SetCanFocus(true);
+
+    wxClientDC dc(this);
+    dc.SetFont(GetFont());
+    const wxSize text_size = dc.GetTextExtent(m_label);
+    SetMinSize(wxSize(FromDIP(28) + text_size.x, std::max(FromDIP(24), text_size.y + FromDIP(4))));
+
+    Bind(wxEVT_PAINT, &Checkbox::on_paint, this);
+    Bind(wxEVT_LEFT_UP, [this](wxMouseEvent&) {
+        SetFocus();
+        toggle();
+    });
+    Bind(wxEVT_KEY_DOWN, [this](wxKeyEvent& event) {
+        if (event.GetKeyCode() == WXK_SPACE || event.GetKeyCode() == WXK_RETURN)
+            toggle();
+        else
+            event.Skip();
+    });
+    Bind(wxEVT_SET_FOCUS, [this](wxFocusEvent& event) { Refresh(); event.Skip(); });
+    Bind(wxEVT_KILL_FOCUS, [this](wxFocusEvent& event) { Refresh(); event.Skip(); });
+}
+
+void PrinterPicker::Checkbox::SetValue(bool value)
+{
+    if (m_checked == value)
+        return;
+    m_checked = value;
+    Refresh();
+}
+
+void PrinterPicker::Checkbox::toggle()
+{
+    SetValue(!m_checked);
+    wxCommandEvent event(wxEVT_CHECKBOX, GetId());
+    event.SetEventObject(this);
+    event.SetInt(m_checked ? 1 : 0);
+    GetEventHandler()->ProcessEvent(event);
+}
+
+void PrinterPicker::Checkbox::on_paint(wxPaintEvent&)
+{
+    wxAutoBufferedPaintDC dc(this);
+    dc.SetBackground(wxBrush(GetBackgroundColour()));
+    dc.Clear();
+
+    const int box_size = FromDIP(16);
+    const int box_x = FromDIP(2);
+    const int box_y = (GetClientSize().y - box_size) / 2;
+    const wxColour accent("#FF7A1A");
+    const wxColour border = m_checked ? accent : wxColour("#8A8A8A");
+
+    dc.SetPen(wxPen(border, std::max(1, FromDIP(1))));
+    dc.SetBrush(wxBrush(m_checked ? accent : wxColour("#FFFFFF")));
+    dc.DrawRoundedRectangle(box_x, box_y, box_size, box_size, FromDIP(3));
+
+    if (m_checked) {
+        dc.SetPen(wxPen(wxColour("#FFFFFF"), std::max(2, FromDIP(2)), wxPENSTYLE_SOLID));
+        dc.DrawLine(box_x + FromDIP(3), box_y + FromDIP(8),
+                    box_x + FromDIP(7), box_y + FromDIP(12));
+        dc.DrawLine(box_x + FromDIP(7), box_y + FromDIP(12),
+                    box_x + FromDIP(14), box_y + FromDIP(4));
+    }
+
+    dc.SetFont(GetFont());
+    dc.SetTextForeground(IsEnabled() ? wxColour("#242424") : wxColour("#999999"));
+    const wxSize text_size = dc.GetTextExtent(m_label);
+    dc.DrawText(m_label, box_x + box_size + FromDIP(8),
+                (GetClientSize().y - text_size.y) / 2);
+
+    if (HasFocus()) {
+        dc.SetBrush(*wxTRANSPARENT_BRUSH);
+        dc.SetPen(wxPen(accent, 1, wxPENSTYLE_DOT));
+        dc.DrawRoundedRectangle(0, 0, GetClientSize().x - 1, GetClientSize().y - 1, FromDIP(3));
+    }
+}
 
 PrinterPicker::PrinterPicker(wxWindow *parent, const VendorProfile &vendor, wxString title, size_t max_cols, const AppConfig &appconfig, const ModelFilter &filter)
     : wxPanel(parent)
