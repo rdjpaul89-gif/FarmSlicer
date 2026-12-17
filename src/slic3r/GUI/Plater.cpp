@@ -2823,18 +2823,15 @@ Sidebar::Sidebar(Plater *parent)
     // As a result we can see the empty block at the bottom of the sidebar
     // But if we set this value to 5, layout will be better
     //p->scrolled->SetScrollRate(0, 5);
+    // Open Print Studio keeps the printer / filament / process sidebar light,
+    // even when the operating system or application is using dark mode.
+    // This improves readability and keeps the workspace palette consistent.
+    SetBackgroundColour(*wxWHITE);
+    SetForegroundColour(wxColour("#262E30"));
     p->scrolled->SetBackgroundColour(*wxWHITE);
-
+    p->scrolled->SetForegroundColour(wxColour("#262E30"));
 
     SetFont(wxGetApp().normal_font());
-#ifndef __APPLE__
-#ifdef _WIN32
-    wxGetApp().UpdateDarkUI(this);
-    wxGetApp().UpdateDarkUI(p->scrolled);
-#else
-    SetBackgroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW));
-#endif
-#endif
 
     int em = wxGetApp().em_unit();
     //BBS refine layout and styles
