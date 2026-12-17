@@ -242,7 +242,6 @@ PrinterPicker::Checkbox::Checkbox(wxWindow *parent, const wxString &label,
     SetToolTip(label);
     SetBackgroundColour(parent ? parent->GetBackgroundColour() : *wxWHITE);
     SetBackgroundStyle(wxBG_STYLE_PAINT);
-    SetCanFocus(true);
 
     wxClientDC dc(this);
     dc.SetFont(GetFont());
