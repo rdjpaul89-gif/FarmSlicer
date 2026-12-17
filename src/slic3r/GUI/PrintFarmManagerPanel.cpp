@@ -31,7 +31,7 @@ namespace GUI {
 
 namespace {
 
-wxString printer_status(const MachineObject& printer)
+wxString printer_status(MachineObject& printer)
 {
     if (printer.is_in_printing_pause())
         return _L("Paused");
@@ -46,7 +46,7 @@ wxString printer_status(const MachineObject& printer)
     return _L("Offline");
 }
 
-wxColour printer_status_colour(const MachineObject& printer)
+wxColour printer_status_colour(MachineObject& printer)
 {
     if (printer.is_in_printing())
         return wxColour("#FF7A1A");
