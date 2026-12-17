@@ -10,13 +10,14 @@
   xmlns:virtualization="http://schemas.microsoft.com/appx/manifest/virtualization/windows10"
   IgnorableNamespaces="uap uap3 rescap rescap3 desktop desktop6 virtualization">
 
+  <!-- Preserve established package identity/publisher for upgrade continuity. -->
   <Identity Name="@MSIX_IDENTITY_NAME@"
             Publisher="@MSIX_PUBLISHER@"
             Version="@MSIX_VERSION@"
             ProcessorArchitecture="@MSIX_ARCH@" />
 
   <Properties>
-    <DisplayName>OrcaSlicer</DisplayName>
+    <DisplayName>Open Print Studio</DisplayName>
     <PublisherDisplayName>@MSIX_PUBLISHER_DISPLAY_NAME@</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <!-- Keep config in the real %APPDATA%\OrcaSlicer so it survives uninstall and
@@ -40,10 +41,11 @@
   </Resources>
 
   <Applications>
+    <!-- Keep the Application Id/AUMID stable for existing Windows shortcuts and registrations. -->
     <Application Id="OrcaSlicer" Executable="orca-slicer.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="OrcaSlicer"
-        Description="Open-source slicer for FDM 3D printers"
+        DisplayName="Open Print Studio"
+        Description="Open Print Studio — one platform, from design to print farm."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png" />
@@ -64,7 +66,11 @@
           </uap:FileTypeAssociation>
         </uap:Extension>
         <uap:Extension Category="windows.protocol">
+          <!-- Keep the legacy scheme so existing links continue to open the app. -->
           <uap:Protocol Name="orcaslicer" />
+        </uap:Extension>
+        <uap:Extension Category="windows.protocol">
+          <uap:Protocol Name="openprintstudio" />
         </uap:Extension>
         <uap:Extension Category="windows.protocol">
           <uap:Protocol Name="prusaslicer" />
@@ -77,7 +83,9 @@
         </uap:Extension>
         <uap3:Extension Category="windows.appExecutionAlias" EntryPoint="Windows.FullTrustApplication">
           <uap3:AppExecutionAlias>
+            <!-- Keep the upstream command alias and add the branded alias. -->
             <desktop:ExecutionAlias Alias="orca-slicer.exe" />
+            <desktop:ExecutionAlias Alias="open-print-studio.exe" />
           </uap3:AppExecutionAlias>
         </uap3:Extension>
       </Extensions>

@@ -16,6 +16,7 @@ on:
     branches:
       - main
       - release/*
+      - open-print-studio/rebrand-windows-installer
 
 permissions:
   contents: read

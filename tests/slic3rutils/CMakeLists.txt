@@ -28,6 +28,7 @@ add_executable(${_TEST_NAME}_tests
     test_libvgcode_sampling.cpp
     test_device_progress.cpp
     test_device_manager_integration.cpp
+    test_print_farm_compatibility.cpp
     test_web_media_controller.cpp
     test_part_plate.cpp
     test_scene_raycaster.cpp
