@@ -79,7 +79,7 @@ void add_printer_card(wxWindow* parent, wxSizer* cards_sizer, MachineObject* pri
         // MachineObject currently returns this resource path with Windows
         // separators on every platform; normalize it before the bitmap loader.
         std::string thumbnail_name = printer->get_printer_thumbnail_img_str();
-        std::replace(thumbnail_name.begin(), thumbnail_name.end(), '\\\\', '/');
+        std::replace(thumbnail_name.begin(), thumbnail_name.end(), static_cast<char>(92), '/');
         ScalableBitmap thumbnail(parent, thumbnail_name, 112);
         if (thumbnail.bmp().IsOk())
             artwork = thumbnail.bmp();
