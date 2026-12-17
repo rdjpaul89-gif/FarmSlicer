@@ -32,7 +32,6 @@ jobs:
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
     steps:
       - name: Find eligible workflow runs
-        id: plan
         shell: bash
         run: |
           set -euo pipefail
@@ -65,7 +64,7 @@ jobs:
                   .status == "completed"
                   and .created_at < $cutoff
                   and .head_sha != $current_sha
-                  and (($keep[0] | index(.id)) == null)
+                  and (.id as $id | ($keep[0] | index($id)) == null)
                 )
                 | [.id, .name, .conclusion, .created_at]
               ]
