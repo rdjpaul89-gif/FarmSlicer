@@ -188,6 +188,8 @@ struct PrinterPicker: wxPanel //TO check
 
         void SetValue(bool value);
         bool GetValue() const { return m_checked; }
+        bool AcceptsFocus() const override { return true; }
+        bool AcceptsFocusFromKeyboard() const override { return true; }
 
         std::string model;
         std::string variant;
