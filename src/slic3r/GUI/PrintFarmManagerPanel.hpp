@@ -1,6 +1,8 @@
 #ifndef slic3r_GUI_PrintFarmManagerPanel_hpp_
 #define slic3r_GUI_PrintFarmManagerPanel_hpp_
 
+#include "Lazy.hpp"
+
 #include <wx/panel.h>
 #include <wx/timer.h>
 
