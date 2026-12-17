@@ -4,10 +4,10 @@
 #include <wx/panel.h>
 #include <wx/timer.h>
 
-#include "Lazy.hpp"
-
-class wxListBox;
+class wxScrolledWindow;
 class wxStaticText;
+class wxPanel;
+class wxWrapSizer;
 
 namespace Slic3r {
 namespace GUI {
@@ -24,9 +24,11 @@ public:
 private:
     void on_refresh_timer(wxTimerEvent& event);
 
-    wxStaticText* m_summary{ nullptr };
-    wxListBox*    m_printer_list{ nullptr };
-    wxTimer       m_refresh_timer;
+    wxStaticText*   m_summary{ nullptr };
+    wxScrolledWindow* m_cards_scroll{ nullptr };
+    wxPanel*        m_cards_container{ nullptr };
+    wxWrapSizer*    m_cards_sizer{ nullptr };
+    wxTimer         m_refresh_timer;
 };
 
 } // namespace GUI
