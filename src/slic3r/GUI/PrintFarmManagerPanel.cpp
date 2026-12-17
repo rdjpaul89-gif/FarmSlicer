@@ -48,10 +48,10 @@ wxString printer_status(MachineObject& printer)
 
 wxColour printer_status_colour(MachineObject& printer)
 {
-    if (printer.is_in_printing())
-        return wxColour("#FF7A1A");
     if (printer.is_in_printing_pause())
         return wxColour("#C85A0C");
+    if (printer.is_in_printing())
+        return wxColour("#FF7A1A");
     if (printer.is_connected())
         return wxColour("#363636");
     return wxColour("#777777");
