@@ -22,6 +22,7 @@
 #include <wx/timer.h>
 #include <wx/wrapsizer.h>
 
+#include <algorithm>
 #include <chrono>
 #include <map>
 #include <string>
@@ -75,7 +76,11 @@ void add_printer_card(wxWindow* parent, wxSizer* cards_sizer, MachineObject* pri
 
     wxBitmap artwork;
     try {
-        ScalableBitmap thumbnail(parent, printer->get_printer_thumbnail_img_str(), 112);
+        // MachineObject currently returns this resource path with Windows
+        // separators on every platform; normalize it before the bitmap loader.
+        std::string thumbnail_name = printer->get_printer_thumbnail_img_str();
+        std::replace(thumbnail_name.begin(), thumbnail_name.end(), '\\\\', '/');
+        ScalableBitmap thumbnail(parent, thumbnail_name, 112);
         if (thumbnail.bmp().IsOk())
             artwork = thumbnail.bmp();
     } catch (...) {
