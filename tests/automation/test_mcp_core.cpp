@@ -23,6 +23,7 @@
 #include <condition_variable>
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <deque>
 #include <functional>
 #include <map>
@@ -530,24 +531,42 @@ TEST_CASE("blocked_by_dialog is reported from the snapshot when a native dialog 
 
 TEST_CASE("a held UI thread under a wx dialog is not reported as blocked_by_dialog", "[Mcp]")
 {
+    // ARM64 CI diagnostics: flushed checkpoints make the last completed phase visible if this
+    // asynchronous UI-thread test crashes before Catch2 can report an assertion.
+    const auto checkpoint = [](const char* phase) {
+        std::fprintf(stderr, "[Mcp ARM64 diagnostic] %s\\n", phase);
+        std::fflush(stderr);
+    };
+    checkpoint("begin");
     std::atomic<bool> release{false};
     Harness           h;
     SetOnExit         releaser{release};
     NativeCommand           hold = tool("hold", GuardClass::Mutate, [&](const json&, ToolContext& ctx) {
+        checkpoint("UI closure entered");
         ctx.run_ui([&] {
+            checkpoint("UI closure running; entering held UI loop");
             h.hold_ui(release, json::array({kNativePicker[0], {{"title", "Preferences"}}}));
+            checkpoint("held UI loop released");
             return json();
         });
+        checkpoint("UI closure returned");
         return ToolResult::ok();
     });
     hold.budget_ms = 1000;
     h.registry.add(hold);
     h.start();
+    checkpoint("harness started");
 
     const ToolResult envelope = h.call("hold");
-    release                   = true;
+    checkpoint("h.call returned");
+    release = true;
+    checkpoint("release signalled");
     CHECK(envelope.data["status"] == "running");
-    CHECK(h.jobs.wait(envelope.data["job"], 3000ms).has_value());
+    checkpoint("status assertion passed");
+    const auto result = h.jobs.wait(envelope.data["job"], 3000ms);
+    checkpoint("job wait returned");
+    CHECK(result.has_value());
+    checkpoint("test body completed");
 }
 
 TEST_CASE("shutdown during an unanswered probe replies shutting down", "[Mcp]")
