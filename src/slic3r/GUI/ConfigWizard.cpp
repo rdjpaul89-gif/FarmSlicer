@@ -49,6 +49,7 @@
 #include <wx/string.h>
 #include <wx/textctrl.h>
 #include <wx/dcclient.h>
+#include <wx/peninfobase.h>
 #include <wx/dcbuffer.h>
 #include <wx/statbmp.h>
 #include <wx/checkbox.h>
