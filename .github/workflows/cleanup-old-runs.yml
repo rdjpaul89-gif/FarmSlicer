@@ -1,0 +1,98 @@
+name: Clean up old GitHub Actions runs
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview deletions without removing runs"
+        required: true
+        type: boolean
+        default: true
+  schedule:
+    # GitHub schedules run from the default branch; this becomes active after
+    # this workflow is merged into the repository's default branch.
+    - cron: "0 3 * * 0"
+
+permissions:
+  actions: write
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: actions-run-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Remove expired completed runs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+    steps:
+      - name: Find eligible workflow runs
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Protect the current head of the existing branding PR so its
+          # validation history and artifacts are never removed by this job.
+          current_pr_sha="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/2" --jq '.head.sha')"
+          cutoff="$(date -u -d '14 days ago' +'%Y-%m-%dT%H:%M:%SZ')"
+
+          gh api --paginate --slurp \
+            "repos/${GITHUB_REPOSITORY}/actions/runs?per_page=100" \
+            | jq '[.[] | .workflow_runs[]]' > /tmp/workflow-runs.json
+
+          # Retain the newest successful completed run for every workflow,
+          # even when it is older than the normal retention window.
+          jq -r '
+            [.[] | select(.status == "completed" and .conclusion == "success")]
+            | sort_by(.created_at)
+            | group_by(.workflow_id)
+            | map(last.id)
+            | .[]
+          ' /tmp/workflow-runs.json | jq -s '.' > /tmp/latest-success-ids.json
+
+          jq -r \
+            --arg cutoff "$cutoff" \
+            --arg current_sha "$current_pr_sha" \
+            --slurpfile keep /tmp/latest-success-ids.json '
+              [.[] |
+                select(
+                  .status == "completed"
+                  and .created_at < $cutoff
+                  and .head_sha != $current_sha
+                  and (.id as $id | ($keep[0] | index($id)) == null)
+                )
+                | [.id, .name, .conclusion, .created_at]
+              ]
+              | .[]
+              | @tsv
+            ' /tmp/workflow-runs.json > /tmp/delete-candidates.tsv
+
+          echo "Current PR #2 head: $current_pr_sha"
+          echo "Retention cutoff: $cutoff"
+          echo "Dry run: $DRY_RUN"
+          if [[ ! -s /tmp/delete-candidates.tsv ]]; then
+            echo "No expired completed runs need cleanup."
+          else
+            echo "Eligible completed runs (run ID, workflow, conclusion, created):"
+            cat /tmp/delete-candidates.tsv
+          fi
+
+      - name: Delete expired runs
+        if: env.DRY_RUN != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS=$'\t' read -r run_id workflow_name conclusion created_at; do
+            [[ -n "$run_id" ]] || continue
+            echo "Deleting run $run_id ($workflow_name; $conclusion; $created_at)"
+            gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/runs/$run_id"
+          done < /tmp/delete-candidates.tsv
+
+      - name: Report preview
+        if: env.DRY_RUN == 'true'
+        run: echo "Dry run only: no workflow runs or attached artifacts were deleted."

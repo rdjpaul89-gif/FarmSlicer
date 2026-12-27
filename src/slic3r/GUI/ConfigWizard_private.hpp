@@ -179,16 +179,26 @@ typedef std::function<bool(const VendorProfile::PrinterModel&)> ModelFilter;
 
 struct PrinterPicker: wxPanel //TO check
 {
-    struct Checkbox : wxCheckBox
+    // Owner-drawn checkbox: native Windows checkboxes use the OS accent colour,
+    // which can bypass the Open Print Studio palette. Draw the indicator ourselves
+    // so its checked/focused states remain consistently orange on every platform.
+    struct Checkbox : wxPanel
     {
-        Checkbox(wxWindow *parent, const wxString &label, const std::string &model, const std::string &variant) :
-            wxCheckBox(parent, wxID_ANY, label),
-            model(model),
-            variant(variant)
-        {}
+        Checkbox(wxWindow *parent, const wxString &label, const std::string &model, const std::string &variant);
+
+        void SetValue(bool value);
+        bool GetValue() const { return m_checked; }
+        bool AcceptsFocus() const override { return true; }
+        bool AcceptsFocusFromKeyboard() const override { return true; }
 
         std::string model;
         std::string variant;
+
+    private:
+        void toggle();
+        void on_paint(wxPaintEvent& event);
+        wxString m_label;
+        bool m_checked{ false };
     };
 
     const std::string vendor_id;
